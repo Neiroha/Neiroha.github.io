@@ -56,7 +56,7 @@ See [API Reference](/api) for complete fields and error codes.
 
 Since v0.6.0, `/v1/audio/speech` runs the character's processing chain (translation, rewriting, voice conversion and so on) by default; send `"apply_chain": false` to skip it. `seed` sets the sampling seed for CosyVoice, GPT-SoVITS and Irodori and defaults to the character's seed. Async jobs are kept under `api_jobs/` in the data directory and can still be queried after a restart.
 
-The local API and MCP server are desktop features. The [Web build](../guide/web-demo.mdx) cannot host a local server.
+The local API and MCP server run in native clients, desktop and Android alike. The [Web build](../guide/web-demo.mdx) cannot host a local server.
 
 To start the API and MCP automatically when Neiroha launches, enable API auto-start in Settings (v0.4.1 or later).
 

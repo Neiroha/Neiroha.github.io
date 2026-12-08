@@ -4,7 +4,7 @@ sidebar_label: Chinese API
 
 # Chinese API Reference
 
-This route is kept so the English locale mirrors the default wiki sidebar. The Chinese-language API reference is available in the default locale at [/api-zh](/api-zh).
+This route is kept so the English locale mirrors the default wiki sidebar. The Chinese-language API reference is available in the default locale at [neiroha.github.io/api-zh](https://neiroha.github.io/api-zh).
 
 For English readers, use the full [English Audio API Reference](/api). It covers:
 

@@ -24,7 +24,7 @@ Release 安装包可直接运行，无需安装 Flutter SDK。
 - **Linux**：解压后运行 bundle 内的 Neiroha 可执行文件。视频配音导出所需 FFmpeg 在 **设置 → 媒体工具** 中配置。
 - **macOS**：在「关于本机」查看芯片类型。打开对应的 DMG，把 **Neiroha.app** 拖到「应用程序」。v0.5.0 起的 DMG 均使用 ad-hoc 签名，首次启动可能出现 Gatekeeper 提示，请先核对下载来源与校验值。
 
-不想安装时，可从 [Web 演示](./web-demo.mdx) 直接在浏览器中使用。v0.6.2 起 Web 版可运行全部工作区，视频导出、系统语音和本机 API/MCP 服务仍需桌面端。
+不想安装时，可从 [Web 演示](./web-demo.mdx) 直接在浏览器中使用。v0.6.2 起 Web 版可运行全部工作区，视频导出需要桌面端，系统语音目前只有 Windows，本机 API/MCP 服务需要桌面端或 Android 客户端。
 
 ## 校验文件
 

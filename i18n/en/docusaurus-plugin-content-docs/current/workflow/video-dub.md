@@ -24,7 +24,7 @@ Video Dubbing covers the single-video workflow of subtitles to TTS to dubbed out
 4. Generate TTS for subtitle cues.
 5. Move subtitle cues and imported audio on the lightweight timeline.
 6. Use the duration sync tool when generated speech needs to fit a subtitle time window.
-7. Export audio or a dubbed video using FFmpeg settings under **Settings -> Media Tools**.
+7. On desktop, export audio or a dubbed video using FFmpeg settings under **Settings -> Media Tools**. The Web build's Export Audio mixes a WAV in the browser and cannot export video.
 
 ## Subtitle Import Tips
 
@@ -40,18 +40,19 @@ Video Dubbing covers the single-video workflow of subtitles to TTS to dubbed out
 | Check | Reason |
 |---|---|
 | Project voice bank | Cue voice dropdowns come from this bank. |
-| FFmpeg path | Windows and Linux export require external FFmpeg. |
+| FFmpeg path | Windows, macOS and Linux export require external FFmpeg (Web audio export does not). |
 | Provider limits | Subtitle projects can create many TTS requests. |
 | A1 mute switch | Controls whether original video audio is kept during export. |
 
 ## Platform Limits
 
-Video Dubbing depends on local FFmpeg:
+Desktop Video Dub export depends on local FFmpeg. Since v0.6.2 the Web build also exports audio in the browser:
 
-| Capability | Windows | Linux | Android |
+| Capability | Windows / macOS / Linux | Android | Web (since v0.6.2) |
 |---|---|---|---|
-| External FFmpeg path or PATH detection | ✓ | ✓ | - |
-| Local waveform extraction, trimming, mixing, and export | ✓ | ✓ | - |
+| External FFmpeg path or PATH detection | ✓ | - | - |
+| Export dubbed audio | ✓ (FFmpeg) | - | ✓ (mixed to WAV in the browser) |
+| Export dubbed video | ✓ (FFmpeg) | - | - |
 
 Android keeps the UI and TTS-client workflow, but local FFmpeg muxing, trimming, waveform extraction, and video export are unavailable.
 

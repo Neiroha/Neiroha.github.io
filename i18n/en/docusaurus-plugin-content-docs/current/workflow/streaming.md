@@ -8,14 +8,14 @@ Streaming playback starts when the first audio chunks arrive. With adapters that
 ## Quick TTS
 
 1. Assign a supported model and voice to a character; see the adapter table below. OpenAI Speech and Realtime models stream in both the native client and the Web build. See the [OpenAI model table](./providers/openai.md#model-compatibility).
-2. Leave the automatic streaming option enabled in Quick TTS. Enter text and start generating. You can pause, but seeking is limited to audio that has arrived.
+2. Leave **Preview playback** on **Prefer streaming**. Enter text and start generating. You can pause, but seeking is limited to audio that has arrived.
 3. Stop cancels a request that is still running and discards incomplete audio. Replay completed clips from history. Since v0.6.2, Web history and audio are also kept in the browser and survive a reload.
 
 The novel reader and single-line previews also use streaming with compatible adapters. Since v0.6.2, novel reading, previews and voice chat stream on the Web too. The novel reader plays an existing valid cache directly. Bulk export waits for complete audio.
 
 ## Adapter Support
 
-The native client and the Web build use the same streaming rules. The Web build also needs the service to allow cross-origin requests from Neiroha's site, and Windows system voices are unavailable there.
+The table lists each adapter's own streaming support; the native client and the Web build use the same rules. The Web build also needs the service to allow cross-origin requests from Neiroha's site, and before sending, the browser checks that the model, endpoint and reference audio can be used on the Web and reports it if not. Windows system voices are unavailable there.
 
 | Adapter | Streaming playback |
 |---|---|
@@ -27,6 +27,8 @@ The native client and the Web build use the same streaming rules. The Web build 
 | Windows system voice | Plays after generation on Windows |
 
 The table describes the endpoints used by Neiroha. For example, the IndexTTS adapter uses SSE to wait for a completion event and then downloads the audio. A server that can return audio chunks still needs an adapter that consumes those chunks for playback.
+
+When a character has a [processing chain](../guide/releases.md#v060--2026-11-27), streaming runs sentence by sentence: each sentence is synthesized, passed through the chain and output as PCM. Adapters marked "plays after generation" therefore still start playing after the first sentence, though each sentence waits for its own complete audio.
 
 ## PCM from the Local HTTP API
 

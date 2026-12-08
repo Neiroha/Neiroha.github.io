@@ -11,7 +11,7 @@ Neiroha 有两类 API：
 
 ## 1. 内置 API 服务器
 
-内置服务器默认运行在 `127.0.0.1:8976`，可从 **设置 → API 服务器（API Server）** 开关。只有在明确需要局域网访问时，才把绑定地址改成 `0.0.0.0`。
+内置服务器默认运行在 `127.0.0.1:8976`，可从 **设置 → API 服务（API Server）** 开关。只有在明确需要局域网访问时，才把绑定地址改成 `0.0.0.0`。
 
 ### 安全与运行配置
 
@@ -64,7 +64,7 @@ Neiroha 有两类 API：
 |---|---|---|---|
 | `input` | string | 是 | 要合成的文本 |
 | `voice` | string | 是 | 声音角色名称 |
-| `model` | string | 否 | 音色库名称；提供后只在该库中查找 voice |
+| `model` | string | 否 | 语音库名称；优先在该库中查找 voice，未找到时按角色名在所有语音库中查找 |
 | `speed` | number | 否 | 播放速度倍数，默认 `1.0` |
 | `response_format` | string | 否 | 输出格式提示，会传给上游适配器 |
 | `stream` | bool | 否 | v0.5.0 起可设为 `true`，同时将 `response_format` 设为 `pcm` |
@@ -88,7 +88,7 @@ Neiroha 有两类 API：
 
 ### 异步任务 `/v1/jobs`
 
-v0.6.0 起可用。请求体与 `POST /v1/audio/speech` 相同，但不允许 `stream`。创建任务时即解析 voice，未知 voice 会立即返回 `404`；之后任务进入共享 TTS 队列，受同样的提供商限流约束。任务及其音频保存在数据目录的 `api_jobs/` 下，重启后仍在；因重启而未完成的任务会标记为 `failed`。最多保留最近 200 个已结束的任务。
+v0.6.0 起可用。请求体与 `POST /v1/audio/speech` 相同，但 `"stream": true` 会返回 `400`。创建任务时即解析 voice，未知 voice 会立即返回 `404`；之后任务进入共享 TTS 队列，受同样的提供商限流约束。任务开始后即显示为 `running`，其中包括在该队列中等待的时间。任务及其音频保存在数据目录的 `api_jobs/` 下，重启后仍在；因重启而未完成的任务会标记为 `failed`。每次创建任务时，会清理最近 200 个之外的已结束任务。
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
@@ -96,9 +96,9 @@ v0.6.0 起可用。请求体与 `POST /v1/audio/speech` 相同，但不允许 `s
 | `GET` | `/v1/jobs?limit=` | 列出任务，最新的在前 |
 | `GET` | `/v1/jobs/:id` | 查询任务状态 |
 | `DELETE` | `/v1/jobs/:id` | 取消排队或运行中的任务；删除已结束的任务 |
-| `POST` | `/v1/jobs/:id/retry` | 以新的尝试重新运行已结束的任务；运行中返回 `409` |
+| `POST` | `/v1/jobs/:id/retry` | 以新的尝试重新运行已结束的任务；排队或运行中返回 `409` |
 | `GET` | `/v1/jobs/:id/events` | SSE（`event: status`），任务每次变化推送任务对象，结束后关闭 |
-| `GET` | `/v1/jobs/:id/audio`、`/v1/audio/speech/:id` | 成功任务的音频；完成前返回 `409` |
+| `GET` | `/v1/jobs/:id/audio`、`/v1/audio/speech/:id` | 成功任务的音频；其他状态返回 `409`，音频文件丢失时返回 `410` |
 
 `status` 取值为 `queued`、`running`、`succeeded`、`failed`（附 `error`）或 `cancelled`。成功的任务带有 `result: {content_type, bytes, url}`。
 
@@ -324,5 +324,5 @@ Neiroha 本地后端的音频响应通常会带这些头，具体字段按后端
 
 1. 浏览器或 `curl` 先打开 `/health`。
 2. 再检查 `/v1/models` 和 `/v1/audio/voices`。
-3. 提供商里点 **拉取全部（Fetch All）**，确认模型和 voice 已缓存。
+3. 在「AI 服务 → 服务商」该服务商的「语音合成」标签页点 **从当前连接刷新**，确认模型和 voice 已缓存。
 4. 先用 Quick TTS 单句测试，再上 Dialog / Phase / Video 批量生成。

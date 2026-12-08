@@ -8,12 +8,12 @@ sidebar_label: Release History
 ## v0.6.2 · 2026-12-08
 
 - **Neiroha Web becomes the full app.** Novel Reader, Dialog TTS, Character Chat, Phase TTS, Video Dub, Transcribe & Translate, Song Studio and Voice Assets open in the browser. Generated audio, imported text, reference audio and avatars are stored in a browser file system (IndexedDB) and survive reloads. See the [Web demo](./web-demo.mdx).
-- **OpenAI Realtime and Gemini Live on the Web.** Browsers connect over WebSocket. `gpt-realtime-2.1` and `gpt-realtime-2.1-mini` speak, transcribe, translate and hold live conversations, so Web roles no longer depend on the Speech models that retire on 2027-01-06.
+- **OpenAI Realtime and Gemini Live on the Web.** Browsers connect over WebSocket. Characters can speak with `gpt-realtime-2.1-mini` or `gpt-realtime-2.1`, so Web roles no longer depend on the Speech models that retire on 2027-01-06. Live conversations connect from the browser too; transcription and speech translation use their own models (see [OpenAI](../workflow/providers/openai.md)).
 - **No FFmpeg needed on the Web.** Merged export (with gaps and fades), loudness matching (ITU-R BS.1770-4), waveform trimming, Video Dub audio export, transcription and processing chains run with the browser's codecs and pure Dart. Exports download as files, and folder exports as ZIP archives.
-- **Local engines and recording on the Web.** Engines that take reference audio as an upload (CosyVoice, IndexTTS, VoxCPM2, MiniMax, ElevenLabs and others) work from the browser, and the microphone can record voice assets. Settings → Storage shows usage, downloads a ZIP backup and clears generated audio. A banner warns when the browser refuses to store files.
-- Video export, system voices and the local API/MCP server remain desktop features.
+- **Local engines and recording on the Web.** Engines that take reference audio as an upload (CosyVoice, IndexTTS, VoxCPM2, MiniMax, ElevenLabs and others) work from the browser, and the microphone can record voice assets. Settings → Storage shows usage. "Download files as ZIP" packs only the files in the browser; projects, settings and provider configuration stay in the browser database. "Clear Quick Test audio" clears only the Quick Test history and its audio. A banner warns when the browser refuses to store files.
+- The Web build has no video export, system voices or local API/MCP server. Video export needs a desktop build with FFmpeg, system voices are Windows SAPI only, and the local API/MCP server runs on desktop and Android.
 - **Models.** MiniMax-M4 is the recommended MiniMax text model. A key used against the other region's host now gets an error naming the host it needs. Gemini 4 Live and Gemini 4 Live Translate are listed as preview models; Gemini 3.8 Live stays the default until accounts can connect to them.
-- **Fixes.** Azure multilingual and Dragon voices speak each line in the language of its text, so Chinese lines no longer have an English accent. A full locale such as `zh-TW` in the character language always wins ([#19](https://github.com/Neiroha/Neiroha/issues/19)). Chat replies drop inline `<think>` blocks from reasoning models such as MiniMax-M3. Trimming a voice asset with no stored duration measures the clip first.
+- **Fixes.** Azure multilingual and Dragon voices speak each line in the language of its text, so Chinese lines no longer have an English accent. A full locale such as `zh-TW` in the character's language hint always wins ([#19](https://github.com/Neiroha/Neiroha/issues/19)). Chat replies drop inline `<think>` blocks from reasoning models such as MiniMax-M3. Trimming a voice asset with no stored duration measures the clip first.
 - No database schema changes.
 
 [Release and checksums](https://github.com/Neiroha/Neiroha/releases/tag/v0.6.2) · [Commits](https://github.com/Neiroha/Neiroha/compare/v0.6.1...v0.6.2)
@@ -21,7 +21,7 @@ sidebar_label: Release History
 ## v0.6.1 · 2026-12-01
 
 - Importing text files or a folder in the novel reader appends new chapters. Existing chapters, reading position and generated audio are preserved ([#17](https://github.com/Neiroha/Neiroha/issues/17)).
-- Export Chapter, Export Book and Export Each Chapter use the default audio format under Settings → Media Tools → Export Defaults. The file extension matches the encoding for MP3, WAV and FLAC ([#16](https://github.com/Neiroha/Neiroha/issues/16)).
+- Export Chapter, Export Book and Export Each Chapter use the default audio format under Settings → Media Tools → Export Defaults. The file extension matches the encoding for MP3, WAV and FLAC. This applies to desktop builds that can run FFmpeg; the Web build always exports WAV ([#16](https://github.com/Neiroha/Neiroha/issues/16)).
 - No database schema changes.
 
 [Release and checksums](https://github.com/Neiroha/Neiroha/releases/tag/v0.6.1) · [Commits](https://github.com/Neiroha/Neiroha/compare/v0.6.0...v0.6.1)
@@ -35,8 +35,8 @@ sidebar_label: Release History
 - **Song Studio and subtitles.** Generate songs with lyrics or instrumentals and synced LRC lyrics. Transcribe and translate media into SRT, VTT or LRC.
 - **Asynchronous speech jobs.** The local API adds `/v1/jobs` to create, list, cancel and retry jobs, follow progress over SSE and download the audio. See the [API server](../operations/api-server.md).
 - **Interface.** Light, dark and auto themes. About checks GitHub for a newer release. Reorder and hide sidebar pages. The voice bank uses three columns with the quick test in the middle.
-- **Fixes and improvements.** The novel reader exports one chapter, the whole book, or one file per chapter into a folder, and can generate only the open chapter ([#14](https://github.com/Neiroha/Neiroha/issues/14)). A character can keep a fixed random seed for CosyVoice, GPT-SoVITS and Irodori ([#13](https://github.com/Neiroha/Neiroha/issues/13)). Characters on OpenAI Speech models, which retire on 2027-01-06, are flagged and can move to `gpt-realtime-2.1-mini` in one step.
-- **Upgrading.** The database moves to schema v37. The app backs up the database file before migrating, and existing data is kept.
+- **Fixes and improvements.** The novel reader exports one chapter, the whole book, or one file per chapter into a folder, and can generate only the open chapter ([#14](https://github.com/Neiroha/Neiroha/issues/14)). A character can keep a fixed random seed for CosyVoice, GPT-SoVITS and Irodori ([#13](https://github.com/Neiroha/Neiroha/issues/13)). Characters on OpenAI Speech models, which retire on 2027-01-06, are flagged and, on desktop and Android, can move to `gpt-realtime-2.1-mini` in one step.
+- **Upgrading.** The database moves to schema v37. Desktop and Android builds back up the database file before migrating, and existing data is kept.
 
 [Release and checksums](https://github.com/Neiroha/Neiroha/releases/tag/v0.6.0) · [Commits](https://github.com/Neiroha/Neiroha/compare/v0.5.1...v0.6.0)
 

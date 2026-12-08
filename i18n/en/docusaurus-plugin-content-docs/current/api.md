@@ -64,7 +64,7 @@ The built-in API uses **voice banks** as the `model` abstraction:
 |---|---|---|---|
 | `input` | string | yes | Text to synthesize |
 | `voice` | string | yes | Voice character name |
-| `model` | string | no | Voice bank name; scopes voice lookup when provided |
+| `model` | string | no | Voice bank name; the voice is looked up in that bank first, then by character name across all banks |
 | `speed` | number | no | Playback speed multiplier, default `1.0` |
 | `response_format` | string | no | Output format hint passed to the upstream adapter |
 | `stream` | boolean | no | In v0.5.0 and later, set to `true` with `response_format: pcm` |
@@ -88,7 +88,7 @@ Common errors:
 
 ### Async Jobs `/v1/jobs`
 
-Available in v0.6.0 and later. The body is the same as `POST /v1/audio/speech`, but `stream` is not allowed. The voice is resolved when the job is created, so an unknown voice fails with `404` right away; the job then runs through the shared TTS queue under the same provider limits. Jobs and their audio are kept under `api_jobs/` in the data directory and survive a restart; jobs left unfinished by a restart come back as `failed`. The newest 200 finished jobs are kept.
+Available in v0.6.0 and later. The body is the same as `POST /v1/audio/speech`, but `"stream": true` is rejected with `400`. The voice is resolved when the job is created, so an unknown voice fails with `404` right away; the job then runs through the shared TTS queue under the same provider limits. A job shows `running` as soon as it starts, which includes waiting in that queue. Jobs and their audio are kept under `api_jobs/` in the data directory and survive a restart; jobs left unfinished by a restart come back as `failed`. Each new job prunes finished jobs beyond the newest 200.
 
 | Method | Path | Description |
 |---|---|---|
@@ -96,9 +96,9 @@ Available in v0.6.0 and later. The body is the same as `POST /v1/audio/speech`, 
 | `GET` | `/v1/jobs?limit=` | List jobs, newest first |
 | `GET` | `/v1/jobs/:id` | Job status |
 | `DELETE` | `/v1/jobs/:id` | Cancel a queued or running job; delete a finished one |
-| `POST` | `/v1/jobs/:id/retry` | Run a finished job again as a new attempt; `409` while it is running |
+| `POST` | `/v1/jobs/:id/retry` | Run a finished job again as a new attempt; `409` while it is queued or running |
 | `GET` | `/v1/jobs/:id/events` | SSE (`event: status`) with the job object on every change; closes when the job finishes |
-| `GET` | `/v1/jobs/:id/audio`, `/v1/audio/speech/:id` | Audio of a succeeded job; `409` until then |
+| `GET` | `/v1/jobs/:id/audio`, `/v1/audio/speech/:id` | Audio of a succeeded job; `409` for any other status, `410` if the audio file is gone |
 
 `status` is one of `queued`, `running`, `succeeded`, `failed` (with `error`) or `cancelled`. A succeeded job carries `result: {content_type, bytes, url}`.
 
@@ -322,5 +322,5 @@ Troubleshooting order:
 
 1. Open `/health` in a browser or with `curl`.
 2. Check `/v1/models` and `/v1/audio/voices`.
-3. In AI Services, click **Fetch All** and confirm models and voices are cached.
+3. In AI Services → Providers, click **Refresh from connection** on the provider's Speech synthesis tab and confirm models and voices are cached.
 4. Test one sentence in Quick TTS before running Dialogue, Phase, or Video batches.

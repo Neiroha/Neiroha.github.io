@@ -24,7 +24,7 @@ Release builds run without the Flutter SDK.
 - **Linux:** Extract the archive and run the Neiroha executable inside the bundle. Configure FFmpeg under **Settings → Media Tools** for video dubbing exports.
 - **macOS:** Check your chip in About This Mac. Open the matching DMG and drag **Neiroha.app** to Applications. DMGs from v0.5.0 onward use ad-hoc signing, so verify the download source and checksum if Gatekeeper prompts on first launch.
 
-To use Neiroha without installing it, open the [Web demo](./web-demo.mdx). Since v0.6.2 the Web build runs every workspace; video export, system voices and the local API/MCP server still need the desktop app.
+To use Neiroha without installing it, open the [Web demo](./web-demo.mdx). Since v0.6.2 the Web build runs every workspace; video export needs the desktop app, system voices are Windows only, and the local API/MCP server needs a desktop or Android client.
 
 ## Verify Files
 

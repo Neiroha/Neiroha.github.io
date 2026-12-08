@@ -24,7 +24,7 @@ sidebar_label: 视频配音
 4. 为字幕 cue 生成 TTS。
 5. 在轻量时间轴上移动字幕和导入音频。
 6. 必要时使用同步长度工具，让生成语音贴合字幕时间窗。
-7. 使用 **设置 → 媒体工具（Media Tools）** 中配置的 FFmpeg 默认值导出音频或配音视频。
+7. 桌面端使用 **设置 → 媒体工具（Media Tools）** 中配置的 FFmpeg 默认值导出音频或配音视频；Web 版用「导出音频」在浏览器中混合为 WAV，不能导出视频。
 
 ## 字幕导入建议
 
@@ -40,18 +40,19 @@ sidebar_label: 视频配音
 | 检查项 | 原因 |
 |---|---|
 | 项目绑定的语音库 | cue 的音色下拉框来自这个库 |
-| FFmpeg 路径 | Windows / Linux 导出需要外部 FFmpeg |
+| FFmpeg 路径 | Windows / macOS / Linux 导出需要外部 FFmpeg（Web 导出音频不需要） |
 | 提供商限流 | 字幕多时会产生大量 TTS 请求 |
 | A1 静音开关 | 决定导出时是否保留原视频音频 |
 
 ## 平台限制
 
-视频配音依赖本地 FFmpeg 能力：
+桌面端的视频配音导出依赖本地 FFmpeg；v0.6.2 起 Web 版另有浏览器内的音频导出：
 
-| 能力 | Windows | Linux | Android |
+| 能力 | Windows / macOS / Linux | Android | Web（v0.6.2 起） |
 |---|---|---|---|
-| 外部 FFmpeg 命令行路径 / PATH 检测 | ✓ | ✓ | - |
-| 本地波形提取、裁剪、混音导出 | ✓ | ✓ | - |
+| 外部 FFmpeg 命令行路径 / PATH 检测 | ✓ | - | - |
+| 导出配音音频 | ✓（FFmpeg） | - | ✓（浏览器混合为 WAV） |
+| 导出配音视频 | ✓（FFmpeg） | - | - |
 
 Android 端保留 UI 与 TTS 客户端工作流，但本地 FFmpeg 混流、裁剪、波形提取和视频导出不可用。
 

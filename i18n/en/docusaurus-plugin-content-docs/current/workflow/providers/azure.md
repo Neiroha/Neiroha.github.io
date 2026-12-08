@@ -79,9 +79,13 @@ Since v0.6.2 ([#19](https://github.com/Neiroha/Neiroha/issues/19)), Neiroha pick
 | Monolingual voices such as `zh-CN-XiaoxiaoNeural` | Always the voice's own locale. Azure returns an empty stream for another `xml:lang` |
 | Multilingual voices (`Multilingual` in the name) and Dragon voices (`:Dragon` in the name) | Chosen from the script of each line: kana gives `ja-JP`, Hangul gives `ko-KR`, Han characters give `zh-CN` |
 
-- A full locale such as `zh-TW` or `fr-CA` in the character's language setting (Text Language, else Prompt Language) always wins.
+Nothing needs to be set: the language comes from the text. When a character carries a language hint, these rules apply:
+
+- A full locale such as `zh-TW` or `fr-CA` always wins.
 - For text written only in Han characters, `ja` reads it as Japanese and `yue` as Cantonese (`zh-HK`).
-- For text without CJK characters, short codes such as `en`, `fr`, `de`, `es`, `it`, `pt` and `ru` choose the language; otherwise the voice decides.
+- For text without CJK characters, short codes such as `en`, `fr`, `de`, `es`, `it`, `pt` and `ru` choose the language; without a hint the voice decides.
+
+In v0.6.2 the Azure character form has no language field. The hint is the character's stored prompt language (`prompt_lang`), which can be set, for example, with the MCP `prompt_lang` argument.
 - When the spoken language differs from the voice locale, `<speak>` uses it and the text is wrapped in `<lang>`, so an `en-US-*Multilingual*` voice no longer reads Chinese with an English accent.
 
 ## Common Failures

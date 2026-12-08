@@ -48,10 +48,10 @@ Since v0.6.2, Storage in the [Web build](../guide/web-demo.mdx) becomes a browse
 
 ## Media Tools
 
-Media Tools manages FFmpeg detection and audio/video export defaults. Windows and Linux can use external FFmpeg CLI. Android disables local FFmpeg media processing. Since v0.6.1, novel reader exports also use the audio format under **Export Defaults** (MP3, WAV, or FLAC).
+Media Tools manages FFmpeg detection and audio/video export defaults. Windows, macOS and Linux can use external FFmpeg CLI. Android disables local FFmpeg media processing. Since v0.6.1, desktop novel reader exports also use the audio format under **Export Defaults** (MP3, WAV, or FLAC).
 
 In the Web build, the browser decodes and merges audio itself and exports WAV. FFmpeg format conversion and video muxing need the desktop app.
 
 ## About
 
-Since v0.6.0, About shows the current version and checks GitHub for a newer release. By default it also checks once at startup and shows a dialog when a new version is available; you can skip a version or turn the startup check off. Downloading and installing is still manual.
+Since v0.6.0, About shows the current version and checks GitHub for a newer release. Desktop and Android builds also check once at startup by default (the Web build is always the deployed version and skips this check) and shows a dialog when a new version is available; you can skip a version or turn the startup check off. Downloading and installing is still manual.

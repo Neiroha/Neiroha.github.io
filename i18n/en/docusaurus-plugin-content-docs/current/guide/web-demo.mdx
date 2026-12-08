@@ -28,12 +28,12 @@ Neiroha Web compiles the same Flutter app to WebAssembly and looks the same as t
 | Files | Generated audio, imported text, reference audio and avatars go to a browser file system (IndexedDB `neiroha_files`) laid out like the desktop data folder |
 | Quick test | History and audio persist, and clips can be downloaded or saved as voice assets |
 | Streaming playback | PCM is read chunk by chunk and played through Web Audio as it arrives; novel reading, previews and voice chat stream too |
-| OpenAI Realtime / Gemini Live | Direct browser WebSocket. `gpt-realtime-2.1` and `gpt-realtime-2.1-mini` speak, transcribe, translate and hold live conversations. Use the official OpenAI adapter for Realtime models |
+| OpenAI Realtime / Gemini Live | Direct browser WebSocket. Characters speak with `gpt-realtime-2.1-mini` or `gpt-realtime-2.1`; live conversation, transcription and speech translation have their own models (see [OpenAI](../workflow/providers/openai.md)). Use the official OpenAI adapter for Realtime models |
 | Merged export | Pure Dart merges to WAV with gaps and fades. Exports download as files, and folder exports (such as Export Each Chapter) as ZIP archives |
 | Loudness matching | Integrated loudness measured per ITU-R BS.1770-4, rewritten as WAV with the gain capped at the peak ceiling; originals are backed up |
 | Trimming | The browser decodes the clip, draws the waveform and trims it to WAV |
 | Video Dub | Export Audio mixes the dubbed lines with the video's own track into a WAV |
-| Transcription | Any audio or video format the browser plays can be decoded and transcribed |
+| Transcription | Media is decoded by the browser's audio decoder (Web Audio `decodeAudioData`) before transcription. Not every format the browser plays decodes this way; if decoding fails, convert to WAV or MP3 first |
 | Processing chains and phrase-by-phrase voice conversion | Encoded audio is decoded with the browser's codecs |
 | Reference audio | Engines that take reference audio as an upload (CosyVoice, IndexTTS, VoxCPM2, MiniMax, ElevenLabs and others) work |
 | Recording | The browser microphone (after permission) records voice assets |
@@ -41,23 +41,23 @@ Neiroha Web compiles the same Flutter app to WebAssembly and looks the same as t
 
 On the Web, Gemini TTS characters need a TTS model such as `gemini-3.8-flash-tts`. Gemini Live serves realtime features such as live sessions in Character Chat.
 
-## Still Desktop Only
+## Native Client Only
 
-- Video export, which needs FFmpeg muxing.
+- Video export, which needs a desktop build and FFmpeg muxing.
 - System voices (Windows SAPI).
-- The local HTTP API and MCP server: browsers cannot host a local server.
+- The local HTTP API and MCP server: browsers cannot host a local server, but desktop and Android clients can.
 - Clones that need the server to read a reference file from its own disk, such as GPT-SoVITS clone mode. Trained GPT-SoVITS voices work on the Web.
 
 Use the [native client](./install-release.md) for these.
 
 ## Storage and Backups
 
-- Writes are batched after a short delay and flushed immediately when you switch tabs or close the page. Temporary folders are not saved.
+- Writes are batched after a short delay. Switching tabs or closing the page starts writing pending files at once, but the browser does not guarantee the write finishes before the page closes, so wait a moment after generating before you close it. Temporary folders are not saved.
 - Data is kept separately per browser profile and site origin. Clearing the site's data removes it.
 - Settings → Storage shows the number and size of browser files, the site's usage and quota, and whether the browser keeps the data until you clear it.
 - **Download files as ZIP** packs files such as audio, imports and avatars. Projects and settings stay in the browser database and are not in the ZIP.
 - **Clear Quick Test audio** deletes the quick test clips and their history from the browser. Voice assets and project audio are kept.
-- When a write fails, for example because the site's quota is full, a banner appears at the top of the page. Download a ZIP backup of important work regularly.
+- When a write fails, for example because the site's quota is full, a banner appears at the top of the page. Download a ZIP of important files regularly. The ZIP is not a full backup: projects, settings and provider configuration are not in it.
 
 ## API Keys and Safety
 

@@ -38,18 +38,18 @@ Local backend Windows NVIDIA portable packages are available, mainly for RTX 30 
 
 ## 3. Configure a Provider
 
-Open **AI Services**. The left side lists providers, and the right side shows the selected provider form.
+Open **AI Services**, then **Providers**. Selecting a provider opens an editor with an Overview tab and a tab per capability. The screenshot predates v0.6.0.
 
 <img className="screenshot" src="/img/screenshot_providers.png" alt="Provider configuration page" />
 
 Basic flow:
 
-1. Click **+** at the top of the provider list.
+1. Click **Add Provider**.
 2. Select an adapter type.
-3. Fill `Base URL`, `API Key`, and any required model name.
-4. Click **Fetch All** to fetch models and voices.
+3. Fill `Base URL`, `API Key`, and any required model name, then save.
+4. On the Speech synthesis tab, click **Refresh from connection** to fetch models and voices.
 5. Enable the provider.
-6. Click **Health Check**.
+6. On the Overview tab, click **Check capabilities**.
 
 For details, see [Configure Providers](/workflow/providers).
 
@@ -63,7 +63,7 @@ For first use, select **Default Bank**, then select **Default Voice** and check 
 
 ## 5. Run the First Quick Test
 
-After selecting a character in **Voice Bank**, the **Quick Test** panel appears on the right.
+After selecting a character in **Voice Bank**, the **Quick Test** panel appears in the middle column (the voice bank uses three columns since v0.6.0; narrow windows may place it differently).
 
 <img className="screenshot" src="/img/screenshot_quick_tts.png" alt="Quick TTS page" />
 

@@ -7,7 +7,16 @@ A provider is Neiroha's connection entry for an external TTS backend. It stores 
 
 :::info Changes since v0.6.0
 
-The Providers page in the left navigation is now called AI Services and manages providers by capability: speech, language models, transcription, translation, realtime, voice conversion and music. It lists providers, each capability's default model and the model order. Each provider's editor has a tab per capability, can add models from the public catalog or your account, and runs a capability check. The screenshot and some button names on this page come from the older interface; follow the labels in the app.
+The Providers page in the left navigation is now called AI Services and manages providers by capability: speech, language models, transcription, translation, realtime, voice conversion and music. It lists providers, each capability's default model and the model order. Each provider's editor has a tab per capability, can add models from the public catalog or your account, and runs a capability check. The screenshot on this page comes from the older interface. Button names map as follows:
+
+| Before v0.6.0 | Since v0.6.0 |
+|---|---|
+| **+** on the provider list | **Add Provider** under AI Services → Providers |
+| **Fetch All** | **Refresh from connection** on the editor's Speech synthesis tab |
+| A provider's **Health Check** | **Check capabilities** on the editor's Overview tab |
+| Role assignment profiles | AI Services → Role assignment AI |
+
+Adapter guides that still use the old names map the same way. The voice bank's Health Check keeps its name.
 
 :::
 
@@ -45,13 +54,13 @@ Quick TTS adds clips to history once generation is complete. See [streaming audi
 
 ## Create a Provider
 
-1. Open **AI Services** from the left navigation.
-2. Click **+** at the top of the provider list.
+1. Open **AI Services** from the left navigation, then **Providers**.
+2. Click **Add Provider**.
 3. Select an adapter type. Local model setup is covered in [Connect Local Inference Backends](/workflow/providers/local-engines); cloud or free quota setup is covered in [Connect Cloud Inference Backends](/workflow/providers/cloud-engines).
 4. Set a name, such as `MiMo Free Trial`, `CosyVoice Local 9880`, or `Azure East US`.
 5. Fill `Base URL` and `API Key`.
-6. Save, return to the provider detail panel, click **Fetch All**, then enable the provider.
-7. Click **Health Check**. After it passes, create voice characters.
+6. Save, click **Refresh from connection** on the Speech synthesis tab to fetch models and voices, then enable the provider.
+7. Click **Check capabilities** on the Overview tab. After it passes, create voice characters.
 
 ## Base URL Rules
 
@@ -82,7 +91,7 @@ Quick TTS adds clips to history once generation is complete. See [streaming audi
 
 ## After Fetch All
 
-Click **Fetch All** to cache backend models and voices. This determines what appears in character creation dropdowns.
+Click **Refresh from connection** (formerly Fetch All) to cache backend models and voices. This determines what appears in character creation dropdowns.
 
 | Result | Meaning | Action |
 |---|---|---|
