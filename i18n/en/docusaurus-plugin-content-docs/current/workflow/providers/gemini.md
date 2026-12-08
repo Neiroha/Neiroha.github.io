@@ -51,6 +51,15 @@ Vindemiatrix, Sadachbia, Sadaltager, Sulafat
 
 For the first test, `Kore` or `Puck` with short text is a good starting point.
 
+The built-in TTS models are `gemini-3.8-flash-tts` (default) and `gemini-3.8-flash-lite-tts`, plus preview models such as `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts` and `gemini-2.5-pro-preview-tts`.
+
+## Gemini Live and Other Capabilities
+
+Since v0.6.0, the same Google AI Studio provider can also offer language, transcription and Live capabilities in AI Services. The defaults include the language model `gemini-3.8-flash`, the realtime model `gemini-3.8-live` (used for live sessions in Character Chat) and the Live translation model `gemini-3.5-live-translate-preview`.
+
+- Since v0.6.2, `gemini-4-live` and `gemini-4-live-translate` are listed as preview models. When v0.6.2 shipped, developer access was still gated: an AI Studio key that connects to Gemini 3.8 Live was disconnected by the server for both new models, so Gemini 3.8 Live and the 3.5 Live Translate preview stay the defaults.
+- Since v0.6.2, the [Web build](../../guide/web-demo.mdx) connects to Gemini Live over a browser WebSocket with the key in the `?key=` query parameter. On the Web, Gemini TTS characters need a TTS model, not a Live model.
+
 ## Character Settings
 
 | Goal | Character Setting |

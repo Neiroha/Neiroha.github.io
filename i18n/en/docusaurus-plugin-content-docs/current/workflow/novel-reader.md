@@ -33,6 +33,14 @@ See [automatic role assignment](./auto-roles.md) for model setup and the analysi
 
 Supported voices start playback as soon as the first audio chunk arrives. Complete audio can be replayed from cache. Cancelling discards incomplete audio. See [streaming audio](./streaming.md).
 
+## Appending Chapters and Exporting Audio
+
+- Since v0.6.1, importing text files or a folder into an existing book appends them as new chapters. Existing chapters, reading position and generated audio are preserved.
+- Since v0.6.0, use Export Chapter, Export Book or Export Each Chapter (one audio file per chapter in a new folder). Generate Chapter generates only the current chapter. Generate the cache for the chapter or the whole book before exporting.
+- Since v0.6.1, these exports use the audio format under Settings → Media Tools → Export Defaults (MP3, WAV or FLAC), and the file extension matches the encoding.
+- In the [Web build](../guide/web-demo.mdx), folder import becomes multi-file selection, merged exports are WAV, and Export Each Chapter downloads a ZIP archive.
+- When a character's fixed random seed for CosyVoice, GPT-SoVITS or Irodori changes, the book's cache is regenerated.
+
 ## First Configuration
 
 | Setting | Suggested Value |

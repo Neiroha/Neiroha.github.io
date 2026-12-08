@@ -8,7 +8,7 @@ Cloud TTS is useful for trials, cross-device use, or setups that do not deploy l
 ## General Steps
 
 1. Create an account and API key on the cloud service.
-2. Open **Providers** in Neiroha and click **+**.
+2. Open **AI Services** in Neiroha and click **+**.
 3. Select the matching adapter.
 4. Fill `Base URL`, `API Key`, and model name when required.
 5. Click **Fetch All** to fetch models and voices.

@@ -70,6 +70,20 @@ The Azure adapter uses SSML:
 
 Default output is WAV. MP3, OGG/Opus, or PCM can also be requested.
 
+## Spoken Language for Multilingual and Dragon Voices
+
+Since v0.6.2 ([#19](https://github.com/Neiroha/Neiroha/issues/19)), Neiroha picks the SSML language by voice type:
+
+| Voice | Spoken language |
+|---|---|
+| Monolingual voices such as `zh-CN-XiaoxiaoNeural` | Always the voice's own locale. Azure returns an empty stream for another `xml:lang` |
+| Multilingual voices (`Multilingual` in the name) and Dragon voices (`:Dragon` in the name) | Chosen from the script of each line: kana gives `ja-JP`, Hangul gives `ko-KR`, Han characters give `zh-CN` |
+
+- A full locale such as `zh-TW` or `fr-CA` in the character's language setting (Text Language, else Prompt Language) always wins.
+- For text written only in Han characters, `ja` reads it as Japanese and `yue` as Cantonese (`zh-HK`).
+- For text without CJK characters, short codes such as `en`, `fr`, `de`, `es`, `it`, `pt` and `ru` choose the language; otherwise the voice decides.
+- When the spoken language differs from the voice locale, `<speak>` uses it and the text is wrapped in `<lang>`, so an `en-US-*Multilingual*` voice no longer reads Chinese with an English accent.
+
 ## Common Failures
 
 | Symptom | Cause | Fix |

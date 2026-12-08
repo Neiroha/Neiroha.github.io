@@ -96,7 +96,7 @@ Common tasks:
 
 ## Connect Neiroha
 
-1. Open **Providers**.
+1. Open **AI Services**.
 2. Create a provider, adapter type **VoxCPM2 Native**.
 3. Set `Base URL` to `http://127.0.0.1:8000`.
 4. Leave `API Key` empty if local auth is disabled.

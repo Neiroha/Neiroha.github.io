@@ -11,7 +11,7 @@ sidebar_label: 本地推理引擎
 2. 在运行 Neiroha 的机器上打开后端的 `/health`、`/v1/models` 或 voice 列表地址。
 3. 如果 Neiroha 运行在 Android 模拟器中，宿主机地址用 `10.0.2.2`，不能使用 `127.0.0.1`。
 4. 如果 Neiroha 运行在 Android 真机中，使用电脑的局域网 IP，并放行 Windows 防火墙。
-5. 回到 Neiroha 的 **提供商（Providers）**，新增或编辑提供商。
+5. 回到 Neiroha 的 **AI 服务（AI Services）**，新增或编辑提供商。
 
 ## 常用适配器
 

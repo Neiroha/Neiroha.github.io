@@ -5,13 +5,19 @@ sidebar_label: Providers
 
 A provider is Neiroha's connection entry for an external TTS backend. It stores how to access the service. The actual voices used by projects are bound later in [Voice Characters and Voice Banks](/workflow/voice-bank).
 
+:::info Changes since v0.6.0
+
+The Providers page in the left navigation is now called AI Services and manages providers by capability: speech, language models, transcription, translation, realtime, voice conversion and music. It lists providers, each capability's default model and the model order. Each provider's editor has a tab per capability, can add models from the public catalog or your account, and runs a capability check. The screenshot and some button names on this page come from the older interface; follow the labels in the app.
+
+:::
+
 <img className="screenshot" src="/img/screenshot_providers.png" alt="Provider configuration page" />
 
 ## Core Relationship
 
 | Layer | Location in Neiroha | Purpose |
 |---|---|---|
-| Provider | **Providers** | Stores Base URL, API key, adapter type, concurrency, and rate limits. |
+| Provider | **AI Services** | Stores Base URL, API key, adapter type, concurrency, and rate limits. |
 | Model / Voice Cache | Provider detail panel | Caches models and voices fetched from the backend. |
 | Voice Character | **Voice Bank** | Binds one provider, model, voice, speed, reference audio, or voice description into a character. |
 | Voice Bank | **Voice Bank** | Groups characters for Dialogue, Phase, Novel, Video, and API workflows. |
@@ -39,7 +45,7 @@ Quick TTS adds clips to history once generation is complete. See [streaming audi
 
 ## Create a Provider
 
-1. Open **Providers** from the left navigation.
+1. Open **AI Services** from the left navigation.
 2. Click **+** at the top of the provider list.
 3. Select an adapter type. Local model setup is covered in [Connect Local Inference Backends](/workflow/providers/local-engines); cloud or free quota setup is covered in [Connect Cloud Inference Backends](/workflow/providers/cloud-engines).
 4. Set a name, such as `MiMo Free Trial`, `CosyVoice Local 9880`, or `Azure East US`.

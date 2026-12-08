@@ -28,7 +28,7 @@ Quick TTS is for one-character checks and short audio generation. It appears in 
 
 ## First Test Sentence
 
-Automatic streaming starts playback before generation finishes with compatible models. Stop cancels in-flight requests and incomplete clips stay out of history. See [streaming audio](./streaming.md) for Web Realtime and other model limits.
+Automatic streaming starts playback before generation finishes with compatible models. Stop cancels in-flight requests and incomplete clips stay out of history. Since v0.6.2, the [Web build](../guide/web-demo.mdx) also keeps quick test history and audio in its browser file system, so they survive a reload. See [streaming audio](./streaming.md) for which models stream.
 
 Start with a short sentence instead of a long paragraph:
 
@@ -46,7 +46,7 @@ Quick TTS results are stored in the Quick TTS archive for reuse, cleanup, and st
 %APPDATA%\com.neiroha.neiroha\voice_asset\quick_tts\
 ```
 
-The voice asset root can be changed from **Settings -> Storage**.
+The voice asset root can be changed from **Settings -> Storage**. On the Web, quick test audio lives in the browser file system; remove it with **Clear Quick Test audio** under **Settings -> Storage**.
 
 ## Troubleshooting Order
 

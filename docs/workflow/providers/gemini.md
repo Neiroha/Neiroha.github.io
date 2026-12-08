@@ -51,6 +51,15 @@ Vindemiatrix, Sadachbia, Sadaltager, Sulafat
 
 首次测试可选 `Kore` 或 `Puck`，文本不宜过长。
 
+内置 TTS 模型为 `gemini-3.8-flash-tts`（默认）、`gemini-3.8-flash-lite-tts`，以及 `gemini-3.1-flash-tts-preview`、`gemini-2.5-flash-preview-tts`、`gemini-2.5-pro-preview-tts` 等预览模型。
+
+## Gemini Live 与其他能力
+
+v0.6.0 起，同一个 Google AI Studio 服务商还可在「AI 服务」中提供语言模型、转写和 Live 能力，默认模型包括语言模型 `gemini-3.8-flash`、实时对话 `gemini-3.8-live`（用于角色聊天的实时会话）和 Live 翻译 `gemini-3.5-live-translate-preview`。
+
+- v0.6.2 起，`gemini-4-live` 和 `gemini-4-live-translate` 列为预览模型。v0.6.2 发布时开发者访问仍受限：能连接 Gemini 3.8 Live 的 AI Studio 密钥连接这两个模型时会被服务端关闭，所以默认仍是 Gemini 3.8 Live 和 3.5 Live Translate 预览版。
+- v0.6.2 起，[Web 版](../../guide/web-demo.mdx) 通过浏览器 WebSocket 连接 Gemini Live，密钥放在 `?key=` 查询参数中。在 Web 上，Gemini TTS 角色需选择 TTS 模型，不能选 Live 模型。
+
 ## 角色设置
 
 | 目标 | 角色设置 |

@@ -94,7 +94,7 @@ Common Pixi tasks:
 
 ## Connect Neiroha
 
-1. Open **Providers**.
+1. Open **AI Services**.
 2. Create a provider, adapter type **GPT-SoVITS**.
 3. Set `Base URL` to `http://127.0.0.1:9880`, or the actual address printed in logs.
 4. Leave `API Key` empty if local auth is disabled.

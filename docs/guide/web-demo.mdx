@@ -5,7 +5,7 @@ sidebar_label: Web 演示
 
 import DemoRelease from '@site/src/components/DemoRelease';
 
-在浏览器中使用 Neiroha 的提供商管理、音色库和快速 TTS。演示页面与正式 Release 的 Web 下载包使用同一构建。
+Neiroha Web 由同一 Flutter 工程编译为 WebAssembly，界面与桌面版相同。v0.6.2 起，侧边栏的八个工作区（小说阅读、对话配音、角色聊天、分段 TTS、视频配音、转写翻译、歌曲创作、音频素材）以及语音库、AI 服务和设置都能在浏览器中使用。工程和生成的音频保存在当前浏览器里，刷新或重开标签页后仍在。演示页面与正式 Release 的 Web 下载包使用同一构建。
 
 <DemoRelease
   loading="正在读取演示版本…"
@@ -14,16 +14,67 @@ import DemoRelease from '@site/src/components/DemoRelease';
   openLabel="打开 Neiroha Web"
 />
 
-## 试用快速 TTS
+## 开始使用
 
 1. 使用近期版本的桌面 Chrome 或 Edge 打开演示。
-2. 在「提供商」配置浏览器可访问的 HTTPS 服务。服务需允许来自 `https://neiroha.github.io` 的跨源请求（CORS），包括请求方法和认证头。演示站没有预置付费凭据或推理服务。
-3. 在「音色库」为角色绑定提供商和音色，在「快速 TTS」输入一句文本。OpenAI Speech 支持「自动：优先流式」，可边生成边听并随时停止。其他 Web 适配器完成整段生成后播放。
+2. 在「AI 服务」添加浏览器可访问的服务商。服务需允许来自 `https://neiroha.github.io` 的跨源请求（CORS），包括请求方法和认证头。演示页面通过 HTTPS 提供，服务商（包括本地引擎）也应提供浏览器可访问的安全地址。演示站没有预置 API Key 或推理服务。
+3. 在「语音库」为角色绑定服务商和音色，先用快速测试生成一句短文本，再进入其他工作区。生成前，Web 会检查角色的模型和协议能否在浏览器使用，并分别提示音色、参考音频和服务商问题。
 
-在浏览器选 OpenAI 官方适配器时，使用 Speech API 模型。若选 Realtime 后看到参考文件提示，请改用 `gpt-4o-mini-tts` 或对应快照和一个预设音色。[OpenAI 模型兼容性](../workflow/providers/openai.md) · [流式输出](../workflow/streaming.md)
+## 浏览器中的功能
 
-提供商配置（包括填入的 API Key）和音色资料保存在当前浏览器的站点数据中。生成的音频只保存在当前标签页内存中，最多保留 30 条或 32 MiB。关闭或刷新页面前，可下载想保留的音频。共享电脑试用完毕后可清除站点数据。
+| 功能 | Web 上的做法 |
+|---|---|
+| 数据库 | 与桌面相同的 Drift schema，SQLite 在浏览器内运行，持久层为 OPFS 或共享 IndexedDB |
+| 文件 | 生成的音频、导入的文本、参考音频和头像写入浏览器文件系统（IndexedDB `neiroha_files`），目录结构与桌面数据目录一致 |
+| 快速测试 | 历史和音频持久保存，可下载或另存为音频素材 |
+| 流式播放 | 逐块读取 PCM，由 Web Audio 边收边播；小说朗读、预览和语音聊天同样流式 |
+| OpenAI Realtime / Gemini Live | 浏览器 WebSocket 直连。`gpt-realtime-2.1` 与 `gpt-realtime-2.1-mini` 可用于朗读、转写、翻译和实时对话；Realtime 模型请使用 OpenAI 官方适配器 |
+| 合并导出 | 纯 Dart 合并为 WAV，支持间隔与淡入淡出；导出以文件下载，文件夹导出（如逐章导出）打包为 ZIP |
+| 响度统一 | 按 ITU-R BS.1770-4 测量积分响度并重写为 WAV，增益受峰值上限约束，保留原始备份 |
+| 裁剪 | 浏览器解码、绘制波形并裁剪，结果为 WAV |
+| 视频配音 | 「导出音频」把配音台词与视频原声混合为 WAV |
+| 转写 | 浏览器能播放的音视频格式都可解码后送去转写 |
+| 处理链与逐句变声 | 用浏览器解码器解码压缩音频 |
+| 参考音频 | 以上传方式接收参考音频的引擎（CosyVoice、IndexTTS、VoxCPM2、MiniMax、ElevenLabs 等）可用 |
+| 录音 | 浏览器麦克风（需授权），可录制音频素材 |
+| 导入 | 文件选择器把选中的文件复制进浏览器文件系统；导入文件夹改为多选文件 |
 
-合成时，文本由浏览器直接发给所配置的服务商。试用公开 Demo 时，请用自有后端保管 OpenAI 等云端服务的 API Key，并按需为浏览器签发短时凭据。也可在桌面客户端中直接配置提供商。
+在 Web 上，Gemini TTS 角色需选择 `gemini-3.8-flash-tts` 等 TTS 模型；Gemini Live 用于角色聊天的实时会话等实时能力。
 
-小说阅读、对话与段落项目、视频配音、录音、本地文件素材和 API/MCP 服务请使用 [原生客户端](./install-release.md)。Web 自托管可从 [Release](https://github.com/Neiroha/Neiroha/releases/latest) 下载同版本 ZIP，解压后通过 HTTP(S) 提供完整目录。
+## 仍需桌面端
+
+- 导出视频（需要 FFmpeg 封装）。
+- 系统语音（Windows SAPI）。
+- 本机 HTTP API 与 MCP 服务：浏览器无法运行本机服务。
+- 需要服务端读取本机参考文件的克隆，例如 GPT-SoVITS 克隆模式。GPT-SoVITS 已训练的音色在 Web 上可用。
+
+以上功能请使用 [原生客户端](./install-release.md)。
+
+## 存储与备份
+
+- 写入在短暂延迟后批量落盘，切换标签页或关闭页面时立即写入。临时目录不会保存。
+- 数据按浏览器配置和站点来源隔离，清除站点数据会一并删除。
+- 「设置 → 存储」显示浏览器文件数量与大小、站点已用空间与上限，以及浏览器是否会持久保留这些数据。
+- 「下载文件 ZIP」打包音频、导入内容和头像等文件。工程与设置保存在浏览器数据库中，不在 ZIP 里。
+- 「清除快速试听音频」删除浏览器中的快速测试片段及其历史，音频素材和工程音频会保留。
+- 站点配额用尽等写入失败时，页面顶部会出现提示条。重要内容请定期下载 ZIP 备份。
+
+## API Key 与安全
+
+合成和实时连接都由浏览器直接发给所配置的服务商。服务商配置（包括填入的 API Key）保存在当前浏览器的站点数据中。
+
+浏览器的 WebSocket 不能设置请求头。连接 OpenAI Realtime 时，Neiroha 按 OpenAI 文档的做法把密钥放进 `openai-insecure-api-key.<key>` 子协议；其他服务商的密钥请求头改为查询参数，Gemini Live 使用 `?key=`。这样不会把密钥交给第三方，但页面上运行的脚本可以读到它。
+
+- 只在自己信任的部署上填写密钥。公开演示站不预置密钥。
+- 试用公开演示时，优先使用权限和额度受限的密钥，也可以在桌面客户端中配置服务商。
+- 共享电脑试用完毕后，清除该站点的数据。
+
+## 自托管
+
+从 [Release](https://github.com/Neiroha/Neiroha/releases/latest) 下载同版本的 `neiroha-Web-<版本>.zip`，解压后通过 HTTP(S) 提供完整目录。
+
+- 托管端应为 `.wasm` 返回 `application/wasm`，为 `.mjs` 和 worker 返回 JavaScript MIME 类型。
+- 推荐配置 `Cross-Origin-Opener-Policy: same-origin` 和 `Cross-Origin-Embedder-Policy: require-corp`，以支持多线程渲染及 OPFS。
+- 跨源服务商需允许自托管站点的来源、请求方法和认证头（CORS）。
+
+从源码构建和本机验证见主程序仓库的 [Web 构建说明](https://github.com/Neiroha/Neiroha/blob/v0.6.2/assets/docs/web-preview-zh.md)。

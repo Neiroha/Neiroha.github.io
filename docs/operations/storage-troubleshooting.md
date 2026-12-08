@@ -31,7 +31,7 @@ sidebar_label: 存储 / 故障排除
 遇到无法合成、无音色、持续排队或 API 调用失败时，按下面顺序定位：
 
 1. 在浏览器或 curl 中直接访问后端 `/health`、`/v1/models` 或 voice 列表，确认后端服务可达。
-2. 回到 **提供商（Providers）**，检查基础地址（`Base URL`）、接口密钥（`API Key`）、适配器类型和端口，再执行 **拉取全部（Fetch All）**。
+2. 回到 **AI 服务（AI Services）**，检查基础地址（`Base URL`）、接口密钥（`API Key`）、适配器类型和端口，再执行 **拉取全部（Fetch All）**。
 3. **健康检查（Health Check）** 通过后，到 **语音库（Voice Bank）** 创建或检查角色，确认提供商、`model`、`voice` 和任务模式完整。
 4. 用 **快速测试（Quick Test）** 生成一句短文本。快速测试未通过前，不建议进入对话、段落、小说或视频批量生成。
 5. 如果任务持续排队，查看 **设置 → 任务（Settings → Tasks）**，确认提供商最大并发不是 `0`，并检查 RPM、TPM、RPD 是否过低。

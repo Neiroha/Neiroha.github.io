@@ -5,7 +5,7 @@ sidebar_label: Web Demo
 
 import DemoRelease from '@site/src/components/DemoRelease';
 
-Try Neiroha's provider manager, voice banks and Quick TTS in your browser. The demo uses the same build as the Web ZIP in the stable Release.
+Neiroha Web compiles the same Flutter app to WebAssembly and looks the same as the desktop app. Since v0.6.2, all eight sidebar workspaces (Novel Reader, Dialog TTS, Character Chat, Phase TTS, Video Dub, Transcribe & Translate, Song Studio and Voice Assets), the voice bank, AI Services and Settings work in the browser. Projects and generated audio are stored in this browser and are still there after a reload or a new tab. The demo uses the same build as the Web ZIP in the stable Release.
 
 <DemoRelease
   loading="Checking the demo version…"
@@ -14,16 +14,67 @@ Try Neiroha's provider manager, voice banks and Quick TTS in your browser. The d
   openLabel="Open Neiroha Web"
 />
 
-## Try Quick TTS
+## Getting Started
 
 1. Open the demo in a recent desktop version of Chrome or Edge.
-2. In Providers, configure an HTTPS service your browser can reach. It must allow requests from `https://neiroha.github.io`, including their method and authorization headers (CORS). The demo supplies no hosted inference service or API credentials.
-3. In Voice Banks, assign a provider and voice to a character and enter a sentence in Quick TTS. With OpenAI Speech, select automatic streaming to start listening while the audio generates and stop at any time. Other Web adapters play audio after generation completes.
+2. In AI Services, add a provider your browser can reach. It must allow requests from `https://neiroha.github.io`, including their method and authorization headers (CORS). The demo is served over HTTPS, so providers, local engines included, should also offer a secure address the browser can reach. The demo supplies no API keys or hosted inference service.
+3. In the voice bank, assign a provider and voice to a character, generate a short sentence with the quick test, then move on to other workspaces. Before generating, the Web build checks that the character's model and protocol work in a browser and reports voice, reference audio and provider problems separately.
 
-For the official OpenAI adapter on Web, select a Speech API model. If Realtime triggers a reference-file message, use `gpt-4o-mini-tts` or its snapshot with a preset voice. [OpenAI model compatibility](../workflow/providers/openai.md) · [Streaming audio](../workflow/streaming.md)
+## What Works in the Browser
 
-Provider settings, including any API key you enter, and voice definitions are saved in this browser's site data. Generated audio stays in the current tab's memory, up to 30 clips or 32 MiB. Download clips you want to keep before refreshing or closing the tab. Clear the site's data after using a shared computer.
+| Feature | How the Web build does it |
+|---|---|
+| Database | The desktop Drift schema, with SQLite running in the browser on OPFS or shared IndexedDB |
+| Files | Generated audio, imported text, reference audio and avatars go to a browser file system (IndexedDB `neiroha_files`) laid out like the desktop data folder |
+| Quick test | History and audio persist, and clips can be downloaded or saved as voice assets |
+| Streaming playback | PCM is read chunk by chunk and played through Web Audio as it arrives; novel reading, previews and voice chat stream too |
+| OpenAI Realtime / Gemini Live | Direct browser WebSocket. `gpt-realtime-2.1` and `gpt-realtime-2.1-mini` speak, transcribe, translate and hold live conversations. Use the official OpenAI adapter for Realtime models |
+| Merged export | Pure Dart merges to WAV with gaps and fades. Exports download as files, and folder exports (such as Export Each Chapter) as ZIP archives |
+| Loudness matching | Integrated loudness measured per ITU-R BS.1770-4, rewritten as WAV with the gain capped at the peak ceiling; originals are backed up |
+| Trimming | The browser decodes the clip, draws the waveform and trims it to WAV |
+| Video Dub | Export Audio mixes the dubbed lines with the video's own track into a WAV |
+| Transcription | Any audio or video format the browser plays can be decoded and transcribed |
+| Processing chains and phrase-by-phrase voice conversion | Encoded audio is decoded with the browser's codecs |
+| Reference audio | Engines that take reference audio as an upload (CosyVoice, IndexTTS, VoxCPM2, MiniMax, ElevenLabs and others) work |
+| Recording | The browser microphone (after permission) records voice assets |
+| Import | The file picker copies the selected files into the browser file system; folder import becomes multi-file selection |
 
-Your browser sends synthesis text directly to the provider you configure. When trying the public demo, keep cloud API keys such as OpenAI keys on a backend you control and issue short-lived credentials to the browser as needed. You can also configure providers directly in the desktop client.
+On the Web, Gemini TTS characters need a TTS model such as `gemini-3.8-flash-tts`. Gemini Live serves realtime features such as live sessions in Character Chat.
 
-Use the [native client](./install-release.md) for novel reading, dialogue and paragraph projects, video dubbing, recording, local file assets, and the API/MCP server. To self-host, download the Web ZIP from the [Release](https://github.com/Neiroha/Neiroha/releases/latest) and serve the entire extracted directory over HTTP(S).
+## Still Desktop Only
+
+- Video export, which needs FFmpeg muxing.
+- System voices (Windows SAPI).
+- The local HTTP API and MCP server: browsers cannot host a local server.
+- Clones that need the server to read a reference file from its own disk, such as GPT-SoVITS clone mode. Trained GPT-SoVITS voices work on the Web.
+
+Use the [native client](./install-release.md) for these.
+
+## Storage and Backups
+
+- Writes are batched after a short delay and flushed immediately when you switch tabs or close the page. Temporary folders are not saved.
+- Data is kept separately per browser profile and site origin. Clearing the site's data removes it.
+- Settings → Storage shows the number and size of browser files, the site's usage and quota, and whether the browser keeps the data until you clear it.
+- **Download files as ZIP** packs files such as audio, imports and avatars. Projects and settings stay in the browser database and are not in the ZIP.
+- **Clear Quick Test audio** deletes the quick test clips and their history from the browser. Voice assets and project audio are kept.
+- When a write fails, for example because the site's quota is full, a banner appears at the top of the page. Download a ZIP backup of important work regularly.
+
+## API Keys and Safety
+
+Your browser sends synthesis requests and realtime connections directly to the providers you configure. Provider settings, including any API key you enter, are saved in this browser's site data.
+
+Browser WebSockets cannot set headers. For OpenAI Realtime, Neiroha follows OpenAI's documented approach and sends the key in the `openai-insecure-api-key.<key>` subprotocol. Other providers' key headers become query parameters, and Gemini Live uses `?key=`. The key is not handed to a third party, but scripts running on the page can read it.
+
+- Enter keys only on deployments you trust. The public demo ships with no keys.
+- On the public demo, prefer keys with limited permissions and quota, or configure providers in the desktop client instead.
+- Clear the site's data after using a shared computer.
+
+## Self-Hosting
+
+Download the matching `neiroha-Web-<version>.zip` from the [Release](https://github.com/Neiroha/Neiroha/releases/latest) and serve the entire extracted directory over HTTP(S).
+
+- Serve `.wasm` as `application/wasm`, and `.mjs` files and workers with a JavaScript MIME type.
+- `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` are recommended for multi-threaded rendering and OPFS.
+- Cross-origin providers must allow your site's origin, request methods and authorization headers (CORS).
+
+For building from source and local testing, see the [Web build guide](https://github.com/Neiroha/Neiroha/blob/v0.6.2/assets/docs/web-preview-zh.md) (Chinese) in the app repository.

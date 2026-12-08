@@ -45,6 +45,8 @@ Neiroha 有两类 API：
 | `GET` | `/speakers` | SillyTavern 风格说话人列表 |
 | `GET` | `/health` | 健康检查 |
 | `POST` | `/mcp` | v0.4.0 起支持 MCP Streamable HTTP |
+| `POST` / `GET` / `DELETE` | `/v1/jobs…` | v0.6.0 起支持异步合成任务，见下文 |
+| `GET` | `/v1/audio/speech/:id` | v0.6.0 起，按任务 id 获取已完成任务的音频 |
 
 ### `POST /v1/audio/speech`
 
@@ -66,6 +68,8 @@ Neiroha 有两类 API：
 | `speed` | number | 否 | 播放速度倍数，默认 `1.0` |
 | `response_format` | string | 否 | 输出格式提示，会传给上游适配器 |
 | `stream` | bool | 否 | v0.5.0 起可设为 `true`，同时将 `response_format` 设为 `pcm` |
+| `apply_chain` | bool | 否 | Neiroha 扩展（v0.6.0 起）：是否执行角色的处理链，默认 `true`，传 `false` 跳过 |
+| `seed` | integer | 否 | Neiroha 扩展（v0.6.0 起）：CosyVoice、GPT-SoVITS 和 Irodori 的采样种子，范围 `0`–`4294967295`；未传时使用角色设置的种子（如有） |
 
 响应是原始音频字节，`Content-Type` 随输出格式变化。
 
@@ -81,6 +85,22 @@ Neiroha 有两类 API：
 | `429` | 超过按 IP 统计的请求预算 |
 | `404` | 未找到声音角色 |
 | `500` | 未找到提供商或上游合成失败 |
+
+### 异步任务 `/v1/jobs`
+
+v0.6.0 起可用。请求体与 `POST /v1/audio/speech` 相同，但不允许 `stream`。创建任务时即解析 voice，未知 voice 会立即返回 `404`；之后任务进入共享 TTS 队列，受同样的提供商限流约束。任务及其音频保存在数据目录的 `api_jobs/` 下，重启后仍在；因重启而未完成的任务会标记为 `failed`。最多保留最近 200 个已结束的任务。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| `POST` | `/v1/jobs` | 创建任务，返回 `202` 和任务对象，`Location` 指向该任务 |
+| `GET` | `/v1/jobs?limit=` | 列出任务，最新的在前 |
+| `GET` | `/v1/jobs/:id` | 查询任务状态 |
+| `DELETE` | `/v1/jobs/:id` | 取消排队或运行中的任务；删除已结束的任务 |
+| `POST` | `/v1/jobs/:id/retry` | 以新的尝试重新运行已结束的任务；运行中返回 `409` |
+| `GET` | `/v1/jobs/:id/events` | SSE（`event: status`），任务每次变化推送任务对象，结束后关闭 |
+| `GET` | `/v1/jobs/:id/audio`、`/v1/audio/speech/:id` | 成功任务的音频；完成前返回 `409` |
+
+`status` 取值为 `queued`、`running`、`succeeded`、`failed`（附 `error`）或 `cancelled`。成功的任务带有 `result: {content_type, bytes, url}`。
 
 ## 2. 提供商上游适配器
 

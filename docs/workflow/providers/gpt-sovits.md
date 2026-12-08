@@ -128,7 +128,7 @@ curl.exe http://127.0.0.1:9880/v1/audio/speech `
 
 ## 接入 Neiroha
 
-1. 打开 Neiroha 的 **提供商（Providers）**。
+1. 打开 Neiroha 的 **AI 服务（AI Services）**。
 2. 新建提供商，适配器类型选 **GPT-SoVITS**。
 3. 基础地址（`Base URL`）填 `http://127.0.0.1:9880`，如果日志显示随机端口就填日志里的实际地址。
 4. 本地无鉴权时接口密钥（`API Key`）留空。

@@ -45,6 +45,8 @@ The built-in API uses **voice banks** as the `model` abstraction:
 | `GET` | `/speakers` | SillyTavern-style speaker list |
 | `GET` | `/health` | Health check |
 | `POST` | `/mcp` | MCP Streamable HTTP (v0.4.0 and later) |
+| `POST` / `GET` / `DELETE` | `/v1/jobs…` | Asynchronous speech jobs (v0.6.0 and later, see below) |
+| `GET` | `/v1/audio/speech/:id` | Audio of a finished job by id (v0.6.0 and later) |
 
 ### `POST /v1/audio/speech`
 
@@ -66,6 +68,8 @@ The built-in API uses **voice banks** as the `model` abstraction:
 | `speed` | number | no | Playback speed multiplier, default `1.0` |
 | `response_format` | string | no | Output format hint passed to the upstream adapter |
 | `stream` | boolean | no | In v0.5.0 and later, set to `true` with `response_format: pcm` |
+| `apply_chain` | boolean | no | Neiroha extension (v0.6.0 and later): run the character's processing chain; default `true`, send `false` to skip it |
+| `seed` | integer | no | Neiroha extension (v0.6.0 and later): sampling seed `0`–`4294967295` for CosyVoice, GPT-SoVITS and Irodori; defaults to the character's seed, if set |
 
 The response is raw audio bytes with a format-specific `Content-Type`.
 
@@ -81,6 +85,22 @@ Common errors:
 | `429` | Per-IP request budget exceeded |
 | `404` | Voice character not found |
 | `500` | Provider not found or upstream synthesis failed |
+
+### Async Jobs `/v1/jobs`
+
+Available in v0.6.0 and later. The body is the same as `POST /v1/audio/speech`, but `stream` is not allowed. The voice is resolved when the job is created, so an unknown voice fails with `404` right away; the job then runs through the shared TTS queue under the same provider limits. Jobs and their audio are kept under `api_jobs/` in the data directory and survive a restart; jobs left unfinished by a restart come back as `failed`. The newest 200 finished jobs are kept.
+
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/v1/jobs` | Create a job; returns `202` with the job object, and `Location` points at it |
+| `GET` | `/v1/jobs?limit=` | List jobs, newest first |
+| `GET` | `/v1/jobs/:id` | Job status |
+| `DELETE` | `/v1/jobs/:id` | Cancel a queued or running job; delete a finished one |
+| `POST` | `/v1/jobs/:id/retry` | Run a finished job again as a new attempt; `409` while it is running |
+| `GET` | `/v1/jobs/:id/events` | SSE (`event: status`) with the job object on every change; closes when the job finishes |
+| `GET` | `/v1/jobs/:id/audio`, `/v1/audio/speech/:id` | Audio of a succeeded job; `409` until then |
+
+`status` is one of `queued`, `running`, `succeeded`, `failed` (with `error`) or `cancelled`. A succeeded job carries `result: {content_type, bytes, url}`.
 
 ## 2. Upstream Provider Adapters
 
@@ -302,5 +322,5 @@ Troubleshooting order:
 
 1. Open `/health` in a browser or with `curl`.
 2. Check `/v1/models` and `/v1/audio/voices`.
-3. In Providers, click **Fetch All** and confirm models and voices are cached.
+3. In AI Services, click **Fetch All** and confirm models and voices are cached.
 4. Test one sentence in Quick TTS before running Dialog / Phase / Video batches.

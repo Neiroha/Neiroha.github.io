@@ -5,7 +5,7 @@ sidebar_label: Quick Start
 
 ## Requirements
 
-- Windows 10/11, Linux x64, or an Android device.
+- Windows 10/11, Linux x64, macOS (v0.5.0 onward), or an Android device. You can also use the [Web build](./web-demo.mdx) in a recent desktop version of Chrome or Edge.
 - At least one reachable TTS backend: local, LAN-hosted, or cloud-hosted.
 - Flutter is not required for normal use. Download a Release build instead.
 
@@ -21,7 +21,7 @@ Neiroha is a TTS workstation and middleware layer. It does not include large-mod
 |---|---|---|
 | Local inference backend | Local GPU users, LAN inference servers, or workflows that keep text local | [Connect Local Inference Backends](/workflow/providers/local-engines) |
 | Cloud / free quota | Quick trials without local model deployment | [Connect Cloud Inference Backends](/workflow/providers/cloud-engines) |
-| Windows system voice | Workflow validation without AI voices | Use Windows System TTS in Providers |
+| Windows system voice | Workflow validation without AI voices | Use Windows System TTS in AI Services |
 
 Local backend Windows NVIDIA portable packages are available, mainly for RTX 30 / 40 / 50 series users. GPT-SoVITS, VoxCPM2, and CosyVoice3 can be downloaded as split archives from their own Release pages. If GitHub downloads are unstable, use the Baidu Netdisk mirrors in the Release body; see [Windows Portable Backend Packages](/workflow/providers/local-engines#windows-portable-backend-packages).
 
@@ -38,7 +38,7 @@ Local backend Windows NVIDIA portable packages are available, mainly for RTX 30 
 
 ## 3. Configure a Provider
 
-Open **Providers**. The left side lists providers, and the right side shows the selected provider form.
+Open **AI Services**. The left side lists providers, and the right side shows the selected provider form.
 
 <img className="screenshot" src="/img/screenshot_providers.png" alt="Provider configuration page" />
 

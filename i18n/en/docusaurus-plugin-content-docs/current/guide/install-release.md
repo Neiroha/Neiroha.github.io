@@ -15,15 +15,16 @@ Open [Neiroha Releases](https://github.com/Neiroha/Neiroha/releases/latest) and 
 | Android | `neiroha-Android-Universal-<version>.apk` or the APK for your CPU architecture |
 | Linux x64 | `neiroha-Linux-AMD64-<version>.tar.gz` |
 | macOS (v0.5.0 onward) | `neiroha-macOS-ARM64-<version>.dmg` for Apple Silicon or `neiroha-macOS-AMD64-<version>.dmg` for Intel |
+| Self-hosted Web | `neiroha-Web-<version>.zip`; extract it and serve the entire directory over HTTP(S) |
 
 Release builds run without the Flutter SDK.
 
 - **Windows:** Extract the ZIP to a fixed folder and run `neiroha.exe`.
 - **Android:** Copy the APK to the device, allow installation when prompted, and launch the app.
 - **Linux:** Extract the archive and run the Neiroha executable inside the bundle. Configure FFmpeg under **Settings → Media Tools** for video dubbing exports.
-- **macOS:** Check your chip in About This Mac. Open the matching DMG and drag **Neiroha.app** to Applications. The v0.5.0 DMGs use ad-hoc signing, so verify the download source and checksum if Gatekeeper prompts on first launch.
+- **macOS:** Check your chip in About This Mac. Open the matching DMG and drag **Neiroha.app** to Applications. DMGs from v0.5.0 onward use ad-hoc signing, so verify the download source and checksum if Gatekeeper prompts on first launch.
 
-To try the browser workspace, open the [Web demo](./web-demo.mdx).
+To use Neiroha without installing it, open the [Web demo](./web-demo.mdx). Since v0.6.2 the Web build runs every workspace; video export, system voices and the local API/MCP server still need the desktop app.
 
 ## Verify Files
 

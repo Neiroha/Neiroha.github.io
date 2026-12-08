@@ -70,6 +70,20 @@ Azure 适配器使用 SSML 合成：
 
 默认输出 WAV；也可以请求 mp3、ogg/opus 或 pcm。
 
+## 多语言与 Dragon 音色的朗读语言
+
+v0.6.2 起（[#19](https://github.com/Neiroha/Neiroha/issues/19)），Neiroha 按音色类型决定 SSML 的朗读语言：
+
+| 音色 | 朗读语言 |
+|---|---|
+| 单语音色，例如 `zh-CN-XiaoxiaoNeural` | 始终使用音色自身的区域。Azure 对其他 `xml:lang` 会返回空音频 |
+| 多语言音色（名称含 `Multilingual`）和 Dragon 音色（名称含 `:Dragon`） | 按每句文本的书写系统判断：含假名为 `ja-JP`，含韩文为 `ko-KR`，含汉字为 `zh-CN` |
+
+- 角色的语言设置（文本语言，未填时用提示文本语言）填写 `zh-TW`、`fr-CA` 这类完整区域时，始终以它为准。
+- 只有汉字的文本，可用 `ja` 读作日语、`yue` 读作粤语（`zh-HK`）。
+- 不含中日韩字符的文本，可用 `en`、`fr`、`de`、`es`、`it`、`pt`、`ru` 这类短代码指定语言；不填时由音色自行判断。
+- 朗读语言与音色区域不同时，`<speak>` 使用该语言并用 `<lang>` 包裹正文。这样 `en-US-*Multilingual*` 音色读中文时不再带英语口音。
+
 ## 常见失败
 
 | 现象 | 常见原因 | 处理 |

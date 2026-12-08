@@ -8,7 +8,7 @@ sidebar_label: 云端 / 免费额度
 ## 通用步骤
 
 1. 到云服务官网创建账号和接口密钥（API Key）。
-2. 在 Neiroha 打开 **提供商（Providers）**，点 **+**。
+2. 在 Neiroha 打开 **AI 服务（AI Services）**，点 **+**。
 3. 选择对应适配器。
 4. 填基础地址（`Base URL`）、接口密钥（`API Key`），必要时填模型名。
 5. 点 **拉取全部（Fetch All）** 拉取模型和音色。

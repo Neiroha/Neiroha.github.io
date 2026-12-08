@@ -31,7 +31,7 @@ The voice asset root can be changed in **Settings -> Storage**.
 For synthesis failures, missing voices, stuck queues, or API errors, debug in this order:
 
 1. Open the backend `/health`, `/v1/models`, or voice list URL directly in a browser or curl to confirm the backend is reachable.
-2. Return to **Providers**, check `Base URL`, `API Key`, adapter type, and port, then run **Fetch All**.
+2. Return to **AI Services**, check `Base URL`, `API Key`, adapter type, and port, then run **Fetch All**.
 3. After **Health Check** passes, create or inspect the character in **Voice Bank**. Confirm provider, `model`, `voice`, and task mode.
 4. Run **Quick Test** with one short sentence. Do not batch Dialogue, Phase, Novel, or Video jobs until Quick Test passes.
 5. If tasks stay queued, check **Settings -> Tasks**. Confirm provider max concurrency is not `0`, and RPM, TPM, or RPD limits are not too low.

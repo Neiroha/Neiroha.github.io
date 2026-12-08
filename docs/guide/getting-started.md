@@ -5,7 +5,7 @@ sidebar_label: 快速开始
 
 ## 环境要求
 
-- Windows 10/11、Linux x64 或 Android 设备。
+- Windows 10/11、Linux x64、macOS（v0.5.0 起）或 Android 设备；也可以在近期版本的桌面 Chrome 或 Edge 中使用 [Web 版](./web-demo.mdx)。
 - 至少一个可访问的 TTS 后端，可以是本机、局域网或云端服务。
 - 日常使用不需要安装 Flutter；下载 Release 发布包即可。
 
@@ -38,7 +38,7 @@ Neiroha 本身是 TTS 工作站和中间件，不内置大模型推理。第一�
 
 ## 3. 配置提供商
 
-打开 **提供商（Providers）** 页面。左侧是提供商列表，右侧是当前提供商的配置表单。
+打开 **AI 服务（AI Services）** 页面。左侧是提供商列表，右侧是当前提供商的配置表单。
 
 <img className="screenshot" src="/img/screenshot_providers.png" alt="提供商配置页" />
 

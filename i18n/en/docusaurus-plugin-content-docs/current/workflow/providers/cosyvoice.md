@@ -101,7 +101,7 @@ Default `[startup].preload_model = true`, so first startup loads the model.
 
 ## Connect Neiroha
 
-1. Open **Providers**.
+1. Open **AI Services**.
 2. Create a provider, adapter type **CosyVoice Native**.
 3. Set `Base URL` to `http://127.0.0.1:9880`, or the actual logged address.
 4. Leave `API Key` empty if local auth is disabled.

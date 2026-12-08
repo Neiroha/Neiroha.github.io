@@ -52,8 +52,13 @@ X-API-Key: <key>
 | `GET` | `/speakers` | SillyTavern 兼容说话人列表 |
 | `GET` | `/health` | 健康检查 |
 | `POST` | `/mcp` | v0.4.0 起支持 Agent 通过 Streamable HTTP 管理声音、合成与配音项目 |
+| `POST` / `GET` / `DELETE` | `/v1/jobs…` | v0.6.0 起支持异步合成任务：创建、列出、取消、重试，SSE 跟踪进度并下载音频 |
 
 完整字段和错误码见 [中文 API 参考](/api-zh)。
+
+v0.6.0 起，`/v1/audio/speech` 默认执行角色的处理链（翻译、改写、变声等），传 `"apply_chain": false` 可跳过；`seed` 可为 CosyVoice、GPT-SoVITS 和 Irodori 指定采样种子，未传时使用角色设置的种子。异步任务保存在数据目录的 `api_jobs/` 下，重启后仍可查询。
+
+本机 API 与 MCP 服务只在桌面端提供，[Web 版](../guide/web-demo.mdx) 无法运行本机服务。
 
 ## MCP 与流式 PCM
 

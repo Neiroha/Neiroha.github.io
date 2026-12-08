@@ -11,7 +11,7 @@ Local inference backends are useful for local GPUs, LAN inference servers, or wo
 2. On the machine running Neiroha, open the backend `/health`, `/v1/models`, or voice list URL.
 3. If Neiroha runs in an Android emulator, use `10.0.2.2` for the host machine, not `127.0.0.1`.
 4. If Neiroha runs on an Android phone, use the computer's LAN IP and allow the port through Windows Firewall.
-5. Return to **Providers** in Neiroha and add or edit a provider.
+5. Return to **AI Services** in Neiroha and add or edit a provider.
 
 ## Common Adapters
 
