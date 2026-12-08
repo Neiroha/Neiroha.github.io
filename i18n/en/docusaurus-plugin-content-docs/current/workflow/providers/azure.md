@@ -46,7 +46,7 @@ They are normalized internally to `https://{region}.tts.speech.microsoft.com`.
 
 | Model or voice | Native | Web | Streaming playback |
 |---|---|---|---|
-| Preset voices in the Speech resource's region | Regional voice ID | Requires a CORS-enabled endpoint | Plays after generation |
+| Preset voices in the Speech resource's region | Regional voice ID | Requires a CORS-enabled endpoint | PCM streaming (since v0.5.1) |
 
 Neiroha stores the voice ID, fetches voices for the Azure region, and sets speed through SSML.
 

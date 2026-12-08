@@ -3,7 +3,7 @@ title: 配置提供商
 sidebar_label: 提供商
 ---
 
-先在「提供商」保存服务地址和鉴权信息，再到 [语音库](./voice-bank.md) 为角色选模型与音色。
+先在「AI 服务」保存服务地址和鉴权信息，再到 [语音库](./voice-bank.md) 为角色选模型与音色。
 
 :::info v0.6.0 起的变化
 
@@ -24,21 +24,21 @@ sidebar_label: 提供商
 
 ## 适配器类型
 
-先按服务的实际接口选适配器。各页的「原生端」指 Windows、macOS、Linux 和 Android 客户端，Windows 系统语音单独标注。Web 使用远程服务时要有 HTTPS 和跨域支持。模型是否对账号开放，以提供商返回为准。
+先按服务的实际接口选适配器。各页的「原生端」指 Windows、macOS、Linux 和 Android 客户端，Windows 系统语音单独标注。v0.6.2 起，Web 可使用除 Windows 系统语音外的所有适配器，远程服务要有 HTTPS 和跨域支持。模型是否对账号开放，以提供商返回为准。
 
 | 适配器 | 用来连接 | Web 合成 |
 |---|---|---|
-| [OpenAI TTS (Official)](./providers/openai.md) | OpenAI Speech、Realtime | Speech，支持流式 |
+| [OpenAI TTS (Official)](./providers/openai.md) | OpenAI Speech、Realtime | Speech 与 Realtime（v0.6.2 起），支持流式 |
 | [OpenAI TTS API Compatible](./providers/local-engines.md) | 自建或第三方兼容 `/v1/audio/speech` 的服务 | 整段 |
-| [OpenAI Chat Completions TTS](./providers/mimo.md) | MiMo 等用 Chat Completions 返回音频的模型 | 整段，角色无需本地参考文件 |
-| [ElevenLabs](./providers/elevenlabs.md) | ElevenLabs 模型与账号音色 | 按音色 ID 整段 |
-| [MiniMax Speech](./providers/minimax.md) | MiniMax Speech 模型与账号音色 | 按音色 ID 整段 |
-| [Google Gemini TTS](./providers/gemini.md) | Gemini TTS | 整段 |
-| [Azure Speech Service](./providers/azure.md) | Azure 预设音色 | 整段 |
-| [IndexTTS 2.5 (WebUI)](./providers/indextts.md) | 社区部署的 Gradio WebUI，角色需参考音频 | 不可用 |
-| [GPT-SoVITS](./providers/gpt-sovits.md) | GPT-SoVITS 服务器 | 原生适配器不可用 |
-| [CosyVoice Native](./providers/cosyvoice.md) | CosyVoice 推理服务 | 原生适配器不可用 |
-| [VoxCPM2 Native](./providers/voxcpm.md) | VoxCPM2 推理服务 | 原生适配器不可用 |
+| [OpenAI Chat Completions TTS](./providers/mimo.md) | MiMo 等用 Chat Completions 返回音频的模型 | 支持，`mimo-v2.5-tts` 可流式 |
+| [ElevenLabs](./providers/elevenlabs.md) | ElevenLabs 模型与账号音色 | 支持，可流式 |
+| [MiniMax Speech](./providers/minimax.md) | MiniMax Speech 模型与账号音色 | 支持，可流式 |
+| [Google Gemini TTS](./providers/gemini.md) | Gemini TTS | TTS 模型，3.8 系列可流式 |
+| [Azure Speech Service](./providers/azure.md) | Azure 预设音色 | 支持，可流式 |
+| [IndexTTS 2.5 (WebUI)](./providers/indextts.md) | 社区部署的 Gradio WebUI，角色需参考音频 | v0.6.2 起，整段 |
+| [GPT-SoVITS](./providers/gpt-sovits.md) | GPT-SoVITS 服务器 | v0.6.2 起，已训练音色整段；克隆模式不可用 |
+| [CosyVoice Native](./providers/cosyvoice.md) | CosyVoice 推理服务 | v0.6.2 起，整段 |
+| [VoxCPM2 Native](./providers/voxcpm.md) | VoxCPM2 推理服务 | v0.6.2 起，整段 |
 | Windows System TTS | Windows 本机 SAPI | 不可用 |
 
 适配器能收到完整音频，才会进入试听历史。边生成边播放的条件和取消行为见 [流式输出](./streaming.md)。

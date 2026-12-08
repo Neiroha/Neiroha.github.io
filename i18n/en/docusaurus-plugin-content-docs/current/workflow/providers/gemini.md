@@ -7,12 +7,12 @@ Gemini TTS uses Neiroha's **Google Gemini TTS** adapter and calls the native tex
 
 ## Model Compatibility
 
-These are the v0.5.0 built-in options. Check AI Studio for account availability and quotas. Synthesis requires text and a voice. Web also requires CORS.
+These are the v0.6.2 built-in options. Check AI Studio for account availability and quotas. Synthesis requires text and a voice. Web also requires CORS.
 
 | Model ID | API | Native | Web | Streaming playback |
 |---|---|---|---|---|
-| `gemini-3.8-flash-tts` (default) | Interactions | Supported | Requires CORS | Plays after generation |
-| `gemini-3.8-flash-lite-tts` | Interactions | Supported | Requires CORS | Plays after generation |
+| `gemini-3.8-flash-tts` (default) | Interactions | Supported | Requires CORS | PCM streaming (since v0.5.1) |
+| `gemini-3.8-flash-lite-tts` | Interactions | Supported | Requires CORS | PCM streaming (since v0.5.1) |
 | `gemini-3.1-flash-tts-preview` | generateContent | Supported | Requires CORS | Plays after generation |
 | `gemini-2.5-flash-preview-tts` | generateContent | Supported | Requires CORS | Plays after generation |
 | `gemini-2.5-pro-preview-tts` | generateContent | Supported | Requires CORS | Plays after generation |
@@ -50,8 +50,6 @@ Vindemiatrix, Sadachbia, Sadaltager, Sulafat
 ```
 
 For the first test, `Kore` or `Puck` with short text is a good starting point.
-
-The built-in TTS models are `gemini-3.8-flash-tts` (default) and `gemini-3.8-flash-lite-tts`, plus preview models such as `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts` and `gemini-2.5-pro-preview-tts`.
 
 ## Gemini Live and Other Capabilities
 

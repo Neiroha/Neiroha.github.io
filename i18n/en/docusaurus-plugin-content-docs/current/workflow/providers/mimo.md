@@ -36,11 +36,11 @@ After saving:
 
 | Model | Native | Web | Streaming playback |
 |---|---|---|---|
-| `mimo-v2-tts` and available v2.5 preset models | Preset voice | Requires CORS | Plays after generation |
-| VoiceDesign | Voice description | Requires CORS and no reference file | Plays after generation |
-| VoiceClone | MP3 or WAV reference file | Unavailable | Plays after generation |
+| `mimo-v2.5-tts` | Preset voice | Requires CORS | Streaming (since v0.5.1) |
+| VoiceDesign | Voice description | Requires CORS | Plays after generation |
+| VoiceClone | MP3 or WAV reference file | Available since v0.6.2, requires CORS | Plays after generation |
 
-Neiroha reads the complete audio from the Chat Completions response. Use the model IDs and capabilities available on your account.
+`mimo-v2.5-tts` preset voices play as audio arrives; other models return the complete audio in the Chat Completions response. On the official MiMo endpoint, `mimo-v2-tts` has retired; choose `mimo-v2.5-tts` instead. Use the model IDs and capabilities available on your account.
 
 ## Character Modes
 

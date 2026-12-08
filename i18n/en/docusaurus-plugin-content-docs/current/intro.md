@@ -53,7 +53,7 @@ See the [release history](./guide/releases.md) for new features and publication 
 | Providers | Connects TTS backends on the AI Services page, including OpenAI and compatible services, ElevenLabs, MiniMax, IndexTTS 2.5, Azure, GPT-SoVITS, CosyVoice, VoxCPM2, Gemini and Windows system voices. Since v0.6.0 it also manages language, transcription, translation, realtime, voice conversion and music models by capability. |
 | Voice Characters | Bind a provider, model, voice, speed, mode, and optional reference audio into a reusable character. |
 | Voice Banks | Group multiple characters and expose them to projects and the API model list. |
-| Quick TTS | Preview a single character. The native client archives complete clips. Web keeps clips in the current tab. |
+| Quick TTS | Preview a single character. The native client archives complete clips; the Web build (since v0.6.2) keeps them in the browser. |
 | Dialogue TTS | Multi-character dialogue projects with chat-style lines and per-line audio. |
 | Phase TTS | Long-form script splitting, per-segment character assignment, and batch synthesis. |
 | Novel Reader | Import TXT files or folders, synthesize missing audio on demand, cache output, prefetch, and keep reading across screens. |

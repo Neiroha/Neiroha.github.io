@@ -24,7 +24,7 @@ Quick TTS is for one-character checks and short audio generation. It appears in 
 4. Type short text in the Quick Test input.
 5. Click the purple generate button.
 6. The synthesis job enters the shared TTS queue.
-7. Compatible models can play while generating. Other models play the completed clip. The native client saves complete clips to disk. Web keeps them in the current tab.
+7. Compatible models can play while generating. Other models play the completed clip. The native client saves complete clips to disk; the Web build saves them to its browser file system.
 
 ## First Test Sentence
 

@@ -3,11 +3,11 @@ title: Automatic Role Assignment
 sidebar_label: Automatic Roles
 ---
 
-Automatic role assignment suggests speakers and narration labels alongside the source text. Review the cast and assignments before choosing voices. In v0.5.0, this feature is available in Novel Reader and Phase TTS in the native client.
+Automatic role assignment suggests speakers and narration labels alongside the source text. Review the cast and assignments before choosing voices. This feature is available in Novel Reader and Phase TTS (since v0.5.0). Since v0.6.2 the Web build opens both workspaces too; the analysis provider must allow cross-origin requests.
 
 ## Analysis Provider and Model
 
-Configure a connection in Providers, then select a text model with function calling in the role analysis panel. Neiroha may send a short capability check if tool support is unknown. The analysis model and the voices in your voice bank can use different providers. The text is sent to the analysis provider you select. Start with a short chapter if you want to check the results first.
+Configure a connection in AI Services, then select a text model with function calling in the role analysis panel. Neiroha may send a short capability check if tool support is unknown. The analysis model and the voices in your voice bank can use different providers. The text is sent to the analysis provider you select. Start with a short chapter if you want to check the results first.
 
 Edit per-stage prompts in the role assignment profile. Novel Reader and long-form analysis share the profile. Project task connections and explicit model choices take precedence. Changing the text, model or profile requires a fresh analysis. [Workflow and evaluation notes](https://github.com/Neiroha/Neiroha/blob/v0.5.0/assets/docs/streaming-and-roles-zh.md)
 

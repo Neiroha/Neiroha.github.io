@@ -36,11 +36,11 @@ MiMo 的套餐、赠送额度和限时免费活动会变化。免费额度不应
 
 | 模型 | 原生端 | Web | 流式播放 |
 |---|---|---|---|
-| `mimo-v2-tts`、账号可用的普通 v2.5 TTS | 预设音色 | 允许跨域时可用 | 整段 |
-| VoiceDesign | 声音描述 | 允许跨域且无需参考文件时可用 | 整段 |
-| VoiceClone | MP3 或 WAV 参考文件 | 不可用 | 整段 |
+| `mimo-v2.5-tts` | 预设音色 | 允许跨域时可用 | 流式（v0.5.1 起） |
+| VoiceDesign | 声音描述 | 允许跨域时可用 | 整段 |
+| VoiceClone | MP3 或 WAV 参考文件 | v0.6.2 起可用，需允许跨域 | 整段 |
 
-Neiroha 调用 Chat Completions 后，从响应中读取完整音频。模型 ID 和可用能力以账号实际列表为准。
+`mimo-v2.5-tts` 预设音色边收边播，其他模型从 Chat Completions 响应中读取完整音频。官方 MiMo 地址的 `mimo-v2-tts` 已停用，请改选 `mimo-v2.5-tts`。模型 ID 和可用能力以账号实际列表为准。
 
 ## 角色创建方式
 

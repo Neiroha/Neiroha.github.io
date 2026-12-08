@@ -7,12 +7,12 @@ Gemini TTS 在 Neiroha 中使用 **Google Gemini TTS** 适配器。它调用 Gem
 
 ## 模型兼容性
 
-表中是 v0.5.0 的内置候选，账号可用情况和额度请查 AI Studio。生成需要文本和音色，Web 端还要求服务端允许跨域。
+表中是 v0.6.2 的内置候选，账号可用情况和额度请查 AI Studio。生成需要文本和音色，Web 端还要求服务端允许跨域。
 
 | 模型 ID | 接口 | 原生端 | Web | 流式播放 |
 |---|---|---|---|---|
-| `gemini-3.8-flash-tts`（默认） | Interactions | 支持 | 允许跨域时可用 | 整段 |
-| `gemini-3.8-flash-lite-tts` | Interactions | 支持 | 允许跨域时可用 | 整段 |
+| `gemini-3.8-flash-tts`（默认） | Interactions | 支持 | 允许跨域时可用 | PCM 流式（v0.5.1 起） |
+| `gemini-3.8-flash-lite-tts` | Interactions | 支持 | 允许跨域时可用 | PCM 流式（v0.5.1 起） |
 | `gemini-3.1-flash-tts-preview` | generateContent | 支持 | 允许跨域时可用 | 整段 |
 | `gemini-2.5-flash-preview-tts` | generateContent | 支持 | 允许跨域时可用 | 整段 |
 | `gemini-2.5-pro-preview-tts` | generateContent | 支持 | 允许跨域时可用 | 整段 |
@@ -50,8 +50,6 @@ Vindemiatrix, Sadachbia, Sadaltager, Sulafat
 ```
 
 首次测试可选 `Kore` 或 `Puck`，文本不宜过长。
-
-内置 TTS 模型为 `gemini-3.8-flash-tts`（默认）、`gemini-3.8-flash-lite-tts`，以及 `gemini-3.1-flash-tts-preview`、`gemini-2.5-flash-preview-tts`、`gemini-2.5-pro-preview-tts` 等预览模型。
 
 ## Gemini Live 与其他能力
 

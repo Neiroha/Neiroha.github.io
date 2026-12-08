@@ -3,27 +3,29 @@ title: OpenAI 官方 TTS
 sidebar_label: OpenAI 官方
 ---
 
-在「提供商」选 **OpenAI TTS (Official)**，基础地址填 `https://api.openai.com/v1`。桌面端填 OpenAI API Key，保存后拉取模型和音色，再到语音库选模型和预设音色。自建网关请按实际协议选择适配器。
+在「AI 服务」选 **OpenAI TTS (Official)**，基础地址填 `https://api.openai.com/v1`。填 OpenAI API Key，保存后拉取模型和音色，再到语音库选模型和预设音色。自建网关请按实际协议选择适配器。
 
 ## 模型兼容性
 
-下表对应 Neiroha v0.5.0。浏览器合成还取决于提供商的 HTTPS 和跨域设置。表中的流式指播放可以在整段生成完成前开始。
+下表对应 Neiroha v0.6.2。浏览器合成还取决于提供商的 HTTPS 和跨域设置。表中的流式指播放可以在整段生成完成前开始。
 
 | 模型 ID | 调用接口 | 原生端 | Web | 流式播放 |
 |---|---|---|---|---|
-| `gpt-realtime-2.1-mini`（默认） | Realtime WebSocket | 支持 | 不可生成 | 原生端 |
-| `gpt-realtime-2.1` | Realtime WebSocket | 支持 | 不可生成 | 原生端 |
+| `gpt-realtime-2.1-mini`（默认） | Realtime WebSocket | 支持 | v0.6.2 起支持 | 原生端与 Web |
+| `gpt-realtime-2.1` | Realtime WebSocket | 支持 | v0.6.2 起支持 | 原生端与 Web |
 | `gpt-4o-mini-tts` | Speech API | 支持 | 可用，需允许跨域 | 原生端与 Web |
 | `gpt-4o-mini-tts-2025-12-15` | Speech API | 支持 | 可用，需允许跨域 | 原生端与 Web |
 | `tts-1` | Speech API | 支持 | 可用，需允许跨域 | 原生端与 Web |
 | `tts-1-hd` | Speech API | 支持 | 可用，需允许跨域 | 原生端与 Web |
 
-两个 Realtime 模型以及 `gpt-4o-mini-tts` 系列可使用声音指令。`tts-1` 和 `tts-1-hd` 可选预设音色。该适配器使用预设或账号已有的音色 ID，角色无需附加参考录音。[v0.5.0 适配器](https://github.com/Neiroha/Neiroha/blob/v0.5.0/lib/data/adapters/openai_tts_adapter.dart)
+两个 Realtime 模型以及 `gpt-4o-mini-tts` 系列可使用声音指令。`tts-1` 和 `tts-1-hd` 可选预设音色。该适配器使用预设或账号已有的音色 ID，角色无需附加参考录音。[v0.6.2 适配器](https://github.com/Neiroha/Neiroha/blob/v0.6.2/lib/data/ai/providers/openai/tts/openai_tts_adapter.dart)
 
-## Web 选中 Realtime 后无法生成
+## 在 Web 使用 Realtime
 
-v0.5.0 的 Web 快速试听只接入了 OpenAI 的 HTTP Speech API。模型列表也可能显示 `gpt-realtime-*`，生成时会被拦下，提示中还会提到参考文件。此时请改用 `gpt-4o-mini-tts` 或它的 `2025-12-15` 快照，再选一个预设音色。Realtime 请在原生端使用。[跟踪 Issue](https://github.com/Neiroha/Neiroha/issues/9)
+v0.6.2 起，浏览器通过 WebSocket 直连 OpenAI Realtime，`gpt-realtime-2.1` 与 `gpt-realtime-2.1-mini` 可用于朗读、转写、翻译和实时对话。浏览器的 WebSocket 不能设置请求头，Neiroha 按 OpenAI 文档的做法把密钥放进 `openai-insecure-api-key.<key>` 子协议。
 
-OpenAI 计划在 2027 年 1 月 6 日停用表中的 Speech API 模型。当前 Web 方案依赖这些模型仍可用，浏览器 Realtime 接入进度见上面的 Issue。[OpenAI 停用时间表](https://developers.openai.com/api/docs/deprecations)
+请使用 **OpenAI TTS (Official)** 适配器。若用 OpenAI 兼容适配器指向 OpenAI 官方地址，Web 上只能选 Speech 模型。
 
-公开演示的请求由浏览器发给你配置的提供商。请把长期云端密钥留在自己的后端，或在桌面端配置。[Web 演示](../../guide/web-demo.mdx) · [流式输出](../streaming.md)
+OpenAI 计划在 2027 年 1 月 6 日停用表中的 Speech API 模型。v0.6.0 起，使用这些模型的角色会被标记，可一键迁移到 `gpt-realtime-2.1-mini`。[OpenAI 停用时间表](https://developers.openai.com/api/docs/deprecations)
+
+Web 版的请求由浏览器直接发给你配置的提供商，密钥保存在当前浏览器，页面上运行的脚本可以读到它。请只在信任的部署上填写密钥。[Web 演示](../../guide/web-demo.mdx) · [流式输出](../streaming.md)
