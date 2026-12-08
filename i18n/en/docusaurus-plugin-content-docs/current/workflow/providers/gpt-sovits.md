@@ -31,10 +31,10 @@ It provides FastAPI, Gradio Admin, TOML model presets, TOML voice sets, an OpenA
 
 | Model preset | Native | Web | Streaming playback |
 |---|---|---|---|
-| `v2proplus-clone` (default) | Connects to a running server | Dedicated adapter unavailable | Plays after generation |
-| Other presets registered on the server | Depends on server configuration and voices | Dedicated adapter unavailable | Plays after generation |
+| `v2proplus-clone` (default) | Connects to a running server | Clone mode unavailable | Plays after generation |
+| Other presets registered on the server | Depends on server configuration and voices | Since v0.6.2, trained voices without reference audio work, requires CORS | Plays after generation |
 
-If the server exposes a browser-accessible OpenAI-compatible HTTPS endpoint, try its preset voices with the [compatible adapter](./local-engines.md). Web characters cannot supply local reference files.
+GPT-SoVITS clone mode sends the server a path to the reference audio and the server opens it from its own disk, which a browser cannot provide. On the Web, use trained voices; use the native client for cloning.
 
 ## Default Addresses
 
@@ -94,7 +94,7 @@ Common Pixi tasks:
 
 ## Connect Neiroha
 
-1. Open **Providers**.
+1. Open **AI Services**.
 2. Create a provider, adapter type **GPT-SoVITS**.
 3. Set `Base URL` to `http://127.0.0.1:9880`, or the actual address printed in logs.
 4. Leave `API Key` empty if local auth is disabled.

@@ -5,7 +5,7 @@ sidebar_label: Quick Start
 
 ## Requirements
 
-- Windows 10/11, Linux x64, or an Android device.
+- Windows 10/11, Linux x64, macOS (v0.5.0 onward), or an Android device. You can also use the [Web build](./web-demo.mdx) in a recent desktop version of Chrome or Edge.
 - At least one reachable TTS backend: local, LAN-hosted, or cloud-hosted.
 - Flutter is not required for normal use. Download a Release build instead.
 
@@ -21,7 +21,7 @@ Neiroha is a TTS workstation and middleware layer. It does not include large-mod
 |---|---|---|
 | Local inference backend | Local GPU users, LAN inference servers, or workflows that keep text local | [Connect Local Inference Backends](/workflow/providers/local-engines) |
 | Cloud / free quota | Quick trials without local model deployment | [Connect Cloud Inference Backends](/workflow/providers/cloud-engines) |
-| Windows system voice | Workflow validation without AI voices | Use Windows System TTS in Providers |
+| Windows system voice | Workflow validation without AI voices | Use Windows System TTS in AI Services |
 
 Local backend Windows NVIDIA portable packages are available, mainly for RTX 30 / 40 / 50 series users. GPT-SoVITS, VoxCPM2, and CosyVoice3 can be downloaded as split archives from their own Release pages. If GitHub downloads are unstable, use the Baidu Netdisk mirrors in the Release body; see [Windows Portable Backend Packages](/workflow/providers/local-engines#windows-portable-backend-packages).
 
@@ -38,18 +38,18 @@ Local backend Windows NVIDIA portable packages are available, mainly for RTX 30 
 
 ## 3. Configure a Provider
 
-Open **Providers**. The left side lists providers, and the right side shows the selected provider form.
+Open **AI Services**, then **Providers**. Selecting a provider opens an editor with an Overview tab and a tab per capability. The screenshot predates v0.6.0.
 
 <img className="screenshot" src="/img/screenshot_providers.png" alt="Provider configuration page" />
 
 Basic flow:
 
-1. Click **+** at the top of the provider list.
+1. Click **Add Provider**.
 2. Select an adapter type.
-3. Fill `Base URL`, `API Key`, and any required model name.
-4. Click **Fetch All** to fetch models and voices.
+3. Fill `Base URL`, `API Key`, and any required model name, then save.
+4. On the Speech synthesis tab, click **Refresh from connection** to fetch models and voices.
 5. Enable the provider.
-6. Click **Health Check**.
+6. On the Overview tab, click **Check capabilities**.
 
 For details, see [Configure Providers](/workflow/providers).
 
@@ -63,7 +63,7 @@ For first use, select **Default Bank**, then select **Default Voice** and check 
 
 ## 5. Run the First Quick Test
 
-After selecting a character in **Voice Bank**, the **Quick Test** panel appears on the right.
+After selecting a character in **Voice Bank**, the **Quick Test** panel appears in the middle column (the voice bank uses three columns since v0.6.0; narrow windows may place it differently).
 
 <img className="screenshot" src="/img/screenshot_quick_tts.png" alt="Quick TTS page" />
 

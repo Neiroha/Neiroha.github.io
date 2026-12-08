@@ -15,7 +15,7 @@ Voice characters are Neiroha's main project-level voice abstraction. A provider 
 4. Click **New Character** inside the selected bank.
 5. Select the provider, model, voice, or clone mode.
 6. Save the character.
-7. Type a short sentence in **Quick Test** on the right and generate audio.
+7. Type a short sentence in **Quick Test** in the middle column and generate audio.
 
 ## What a Voice Bank Does
 
@@ -74,7 +74,7 @@ Open **Voice Bank**, select a bank, then click **New Character**. Common fields:
 | VoxCPM2 | Registered voice, design instruction, clone audio, or prompt audio. |
 | Windows SAPI | Installed Windows SAPI voice. |
 
-If model or voice dropdowns are empty, return to the provider page and click **Fetch All**. If the backend does not expose list APIs, enter the model or voice name manually.
+If model or voice dropdowns are empty, return to AI Services → Providers and click **Refresh from connection** on the provider's Speech synthesis tab. If the backend does not expose list APIs, enter the model or voice name manually.
 
 ## Test Immediately After Creation
 
@@ -92,7 +92,7 @@ Do not start a long batch right after creating a character. Test one sentence fi
 |---|---|
 | Character cannot be saved | Check required fields, especially provider, task mode, voice, and reference audio. |
 | Provider dropdown is empty | The provider is disabled or unsupported on the current platform. |
-| Voice dropdown is empty | Click **Fetch All** on the provider page, or fill the voice manually. |
+| Voice dropdown is empty | Click **Refresh from connection** on the provider's Speech synthesis tab, or fill the voice manually. |
 | Quick Test returns 401 / 403 | Check API key, Azure region, or cloud account permissions. |
 | Quick Test returns 429 | Lower provider concurrency and RPM / RPD limits. |
 | Local clone cannot find reference audio | Make sure the file is reachable from the current device. Android cannot read a Windows local path. |

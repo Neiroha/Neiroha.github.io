@@ -5,47 +5,62 @@ sidebar_label: Providers
 
 A provider is Neiroha's connection entry for an external TTS backend. It stores how to access the service. The actual voices used by projects are bound later in [Voice Characters and Voice Banks](/workflow/voice-bank).
 
+:::info Changes since v0.6.0
+
+The Providers page in the left navigation is now called AI Services and manages providers by capability: speech, language models, transcription, translation, realtime, voice conversion and music. It lists providers, each capability's default model and the model order. Each provider's editor has a tab per capability, can add models from the public catalog or your account, and runs a capability check. The screenshot on this page comes from the older interface. Button names map as follows:
+
+| Before v0.6.0 | Since v0.6.0 |
+|---|---|
+| **+** on the provider list | **Add Provider** under AI Services → Providers |
+| **Fetch All** | **Refresh from connection** on the editor's Speech synthesis tab |
+| A provider's **Health Check** | **Check capabilities** on the editor's Overview tab |
+| Role assignment profiles | AI Services → Role assignment AI |
+
+Adapter guides that still use the old names map the same way. The voice bank's Health Check keeps its name.
+
+:::
+
 <img className="screenshot" src="/img/screenshot_providers.png" alt="Provider configuration page" />
 
 ## Core Relationship
 
 | Layer | Location in Neiroha | Purpose |
 |---|---|---|
-| Provider | **Providers** | Stores Base URL, API key, adapter type, concurrency, and rate limits. |
+| Provider | **AI Services** | Stores Base URL, API key, adapter type, concurrency, and rate limits. |
 | Model / Voice Cache | Provider detail panel | Caches models and voices fetched from the backend. |
 | Voice Character | **Voice Bank** | Binds one provider, model, voice, speed, reference audio, or voice description into a character. |
 | Voice Bank | **Voice Bank** | Groups characters for Dialogue, Phase, Novel, Video, and API workflows. |
 
 ## Adapter Types
 
-Choose the adapter for the service's actual API. The model guides use “native” for the Windows, macOS, Linux and Android clients, with a separate entry for Windows system voices. Remote providers on Web require HTTPS and cross-origin access. Check the provider for model availability on your account.
+Choose the adapter for the service's actual API. The model guides use “native” for the Windows, macOS, Linux and Android clients, with a separate entry for Windows system voices. Since v0.6.2, the Web build can use every adapter except Windows system voices; remote providers require HTTPS and cross-origin access. Check the provider for model availability on your account.
 
 | Adapter | Connects to | Web synthesis |
 |---|---|---|
-| [OpenAI TTS (Official)](./providers/openai.md) | OpenAI Speech and Realtime | Speech, with streaming |
+| [OpenAI TTS (Official)](./providers/openai.md) | OpenAI Speech and Realtime | Speech and Realtime (since v0.6.2), with streaming |
 | [OpenAI TTS API Compatible](./providers/local-engines.md) | Self-hosted or third-party `/v1/audio/speech` servers | Whole clip |
-| [OpenAI Chat Completions TTS](./providers/mimo.md) | MiMo and other models that return audio via Chat Completions | Whole clip, with no local reference file |
-| [ElevenLabs](./providers/elevenlabs.md) | ElevenLabs models and account voices | Whole clip by voice ID |
-| [MiniMax Speech](./providers/minimax.md) | MiniMax models and account voices | Whole clip by voice ID |
-| [Google Gemini TTS](./providers/gemini.md) | Gemini TTS | Whole clip |
-| [Azure Speech Service](./providers/azure.md) | Azure preset voices | Whole clip |
-| [IndexTTS 2.5 (WebUI)](./providers/indextts.md) | A Gradio WebUI with a character reference recording | Unavailable |
-| [GPT-SoVITS](./providers/gpt-sovits.md) | GPT-SoVITS servers | Native adapter unavailable |
-| [CosyVoice Native](./providers/cosyvoice.md) | CosyVoice inference servers | Native adapter unavailable |
-| [VoxCPM2 Native](./providers/voxcpm.md) | VoxCPM2 inference servers | Native adapter unavailable |
+| [OpenAI Chat Completions TTS](./providers/mimo.md) | MiMo and other models that return audio via Chat Completions | Supported; `mimo-v2.5-tts` streams |
+| [ElevenLabs](./providers/elevenlabs.md) | ElevenLabs models and account voices | Supported, with streaming |
+| [MiniMax Speech](./providers/minimax.md) | MiniMax models and account voices | Supported, with streaming |
+| [Google Gemini TTS](./providers/gemini.md) | Gemini TTS | TTS models; the 3.8 models stream |
+| [Azure Speech Service](./providers/azure.md) | Azure preset voices | Supported, with streaming |
+| [IndexTTS 2.5 (WebUI)](./providers/indextts.md) | A Gradio WebUI with a character reference recording | Whole clip, since v0.6.2 |
+| [GPT-SoVITS](./providers/gpt-sovits.md) | GPT-SoVITS servers | Trained voices as whole clips since v0.6.2; clone mode unavailable |
+| [CosyVoice Native](./providers/cosyvoice.md) | CosyVoice inference servers | Whole clip, since v0.6.2 |
+| [VoxCPM2 Native](./providers/voxcpm.md) | VoxCPM2 inference servers | Whole clip, since v0.6.2 |
 | Windows System TTS | Local Windows SAPI | Unavailable |
 
 Quick TTS adds clips to history once generation is complete. See [streaming audio](./streaming.md) for playback and cancellation.
 
 ## Create a Provider
 
-1. Open **Providers** from the left navigation.
-2. Click **+** at the top of the provider list.
+1. Open **AI Services** from the left navigation, then **Providers**.
+2. Click **Add Provider**.
 3. Select an adapter type. Local model setup is covered in [Connect Local Inference Backends](/workflow/providers/local-engines); cloud or free quota setup is covered in [Connect Cloud Inference Backends](/workflow/providers/cloud-engines).
 4. Set a name, such as `MiMo Free Trial`, `CosyVoice Local 9880`, or `Azure East US`.
 5. Fill `Base URL` and `API Key`.
-6. Save, return to the provider detail panel, click **Fetch All**, then enable the provider.
-7. Click **Health Check**. After it passes, create voice characters.
+6. Save, click **Refresh from connection** on the Speech synthesis tab to fetch models and voices, then enable the provider.
+7. Click **Check capabilities** on the Overview tab. After it passes, create voice characters.
 
 ## Base URL Rules
 
@@ -76,7 +91,7 @@ Quick TTS adds clips to history once generation is complete. See [streaming audi
 
 ## After Fetch All
 
-Click **Fetch All** to cache backend models and voices. This determines what appears in character creation dropdowns.
+Click **Refresh from connection** (formerly Fetch All) to cache backend models and voices. This determines what appears in character creation dropdowns.
 
 | Result | Meaning | Action |
 |---|---|---|

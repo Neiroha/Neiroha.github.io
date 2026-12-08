@@ -22,25 +22,25 @@ MiMo 的套餐、赠送额度和限时免费活动会变化。免费额度不应
 | Name | `Xiaomi MiMo` 或 `MiMo Trial` |
 | 基础地址（Base URL） | `https://api.xiaomimimo.com/v1` |
 | 接口密钥（API Key） | MiMo 控制台创建的 key |
-| 默认模型（Default Model） | `mimo-v2-tts`，或控制台可用的 TTS / VoiceDesign / VoiceClone 模型 |
+| 默认模型（Default Model） | `mimo-v2.5-tts`，或控制台可用的 VoiceDesign / VoiceClone 模型 |
 
 保存后：
 
-1. 点 **拉取全部（Fetch All）**。
+1. 在「语音合成」标签页点 **从当前连接刷新**。
 2. 如果模型列表能拉取，选择需要使用的 TTS 模型。
 3. 如果模型列表为空，但模型名确认正确，可以手动填模型名。
 4. 打开启用开关。
-5. 点 **健康检查（Health Check）**。
+5. 在「概览」标签页点 **检测各能力**。
 
 ## 模型兼容性
 
 | 模型 | 原生端 | Web | 流式播放 |
 |---|---|---|---|
-| `mimo-v2-tts`、账号可用的普通 v2.5 TTS | 预设音色 | 允许跨域时可用 | 整段 |
-| VoiceDesign | 声音描述 | 允许跨域且无需参考文件时可用 | 整段 |
-| VoiceClone | MP3 或 WAV 参考文件 | 不可用 | 整段 |
+| `mimo-v2.5-tts` | 预设音色 | 允许跨域时可用 | 流式（v0.5.1 起） |
+| VoiceDesign | 声音描述 | 允许跨域时可用 | 整段 |
+| VoiceClone | MP3 或 WAV 参考文件 | v0.6.2 起可用，需允许跨域 | 整段 |
 
-Neiroha 调用 Chat Completions 后，从响应中读取完整音频。模型 ID 和可用能力以账号实际列表为准。
+`mimo-v2.5-tts` 预设音色边收边播，其他模型从 Chat Completions 响应中读取完整音频。官方 MiMo 地址的 `mimo-v2-tts` 已停用：提供商默认模型留空、为 `default` 或 `mimo-v2-tts` 时，v0.6.2 自动改用 `mimo-v2.5-tts`；角色显式指定 `mimo-v2-tts` 则会报错，请改选 `mimo-v2.5-tts`。模型 ID 和可用能力以账号实际列表为准。
 
 ## 角色创建方式
 
@@ -50,7 +50,7 @@ Neiroha 调用 Chat Completions 后，从响应中读取完整音频。模型 ID
 | VoiceDesign | 音色设计 | 在声音指令里写声音风格 |
 | VoiceClone | 音色克隆 | 上传 mp3 / wav 参考音频 |
 
-Neiroha 内置的 MiMo 音色候选会按模型名判断。普通 `mimo-v2-tts` 会提供 `mimo_default`、`default_zh`、`default_en`；v2.5 普通 TTS 模型会提供 `mimo_default`、`冰糖`、`茉莉`、`苏打`、`白桦`、`Mia`、`Chloe`、`Milo`、`Dean`。控制台文档更新后，以实际模型返回和官方说明为准。
+Neiroha 内置的 MiMo 音色候选会按模型名判断。已停用的 `mimo-v2-tts` 曾提供 `mimo_default`、`default_zh`、`default_en`（仅供兼容旧配置参考）；v2.5 普通 TTS 模型会提供 `mimo_default`、`冰糖`、`茉莉`、`苏打`、`白桦`、`Mia`、`Chloe`、`Milo`、`Dean`。控制台文档更新后，以实际模型返回和官方说明为准。
 
 ## 声音设计写法
 

@@ -8,7 +8,7 @@ Cloud TTS is useful for trials, cross-device use, or setups that do not deploy l
 ## General Steps
 
 1. Create an account and API key on the cloud service.
-2. Open **Providers** in Neiroha and click **+**.
+2. Open **AI Services** in Neiroha and click **+**.
 3. Select the matching adapter.
 4. Fill `Base URL`, `API Key`, and model name when required.
 5. Click **Fetch All** to fetch models and voices.
@@ -21,7 +21,7 @@ Cloud TTS is useful for trials, cross-device use, or setups that do not deploy l
 | Service | Neiroha Adapter | Why Try It | Details |
 |---|---|---|---|
 | OpenAI | OpenAI TTS (Official) | Speech and Realtime, with platform differences in the guide | [OpenAI](./openai.md) |
-| ElevenLabs | ElevenLabs | Account voices and native voice registration | [ElevenLabs](./elevenlabs.md) |
+| ElevenLabs | ElevenLabs | Account voices and voice registration from a reference recording (on the Web since v0.6.2) | [ElevenLabs](./elevenlabs.md) |
 | MiniMax Speech | MiniMax Speech | International and mainland China endpoints, synthesis by voice ID | [MiniMax Speech](./minimax.md) |
 | MiMo | OpenAI Chat Completions TTS | One key can access TTS, VoiceDesign, and VoiceClone-style models; useful for Chinese and Chinese-English tests. | [MiMo TTS](/workflow/providers/mimo) |
 | Google Gemini TTS | Google Gemini TTS | Uses an AI Studio API key. Check the console for models and trial limits. | [Gemini TTS](/workflow/providers/gemini) |

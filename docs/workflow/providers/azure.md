@@ -46,7 +46,7 @@ https://eastus.api.cognitive.microsoft.com
 
 | 模型或音色 | 原生端 | Web | 流式播放 |
 |---|---|---|---|
-| Speech 资源所在区域的预设音色 | 使用区域音色 ID | 需要可跨域访问的端点 | 整段 |
+| Speech 资源所在区域的预设音色 | 使用区域音色 ID | 需要可跨域访问的端点 | PCM 流式（v0.5.1 起） |
 
 Neiroha 保存的是音色 ID。可选声音从 Azure 区域的 voice list 读取，语速通过 SSML 设置。
 
@@ -69,6 +69,24 @@ Azure 适配器使用 SSML 合成：
 | response_format | 映射到 Azure `X-Microsoft-OutputFormat` |
 
 默认输出 WAV；也可以请求 mp3、ogg/opus 或 pcm。
+
+## 多语言与 Dragon 音色的朗读语言
+
+v0.6.2 起（[#19](https://github.com/Neiroha/Neiroha/issues/19)），Neiroha 按音色类型决定 SSML 的朗读语言：
+
+| 音色 | 朗读语言 |
+|---|---|
+| 单语音色，例如 `zh-CN-XiaoxiaoNeural` | 始终使用音色自身的区域。Azure 对其他 `xml:lang` 会返回空音频 |
+| 多语言音色（名称含 `Multilingual`）和 Dragon 音色（名称含 `:Dragon`） | 按每句文本的书写系统判断：含假名为 `ja-JP`，含韩文为 `ko-KR`，含汉字为 `zh-CN` |
+
+默认无需任何设置，按文本自动判断。若角色带有语言提示，规则如下：
+
+- 提示为 `zh-TW`、`fr-CA` 这类完整区域时，始终以它为准。
+- 只有汉字的文本，提示 `ja` 读作日语、`yue` 读作粤语（`zh-HK`）。
+- 不含中日韩字符的文本，`en`、`fr`、`de`、`es`、`it`、`pt`、`ru` 这类短代码指定语言；没有提示时由音色自行判断。
+
+v0.6.2 的 Azure 角色界面没有语言输入框。语言提示取自角色已保存的提示语言（`prompt_lang`），例如通过 MCP 的 `prompt_lang` 参数设置。
+- 朗读语言与音色区域不同时，`<speak>` 使用该语言并用 `<lang>` 包裹正文。这样 `en-US-*Multilingual*` 音色读中文时不再带英语口音。
 
 ## 常见失败
 

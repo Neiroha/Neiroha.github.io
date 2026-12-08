@@ -3,7 +3,22 @@ title: 配置提供商
 sidebar_label: 提供商
 ---
 
-先在「提供商」保存服务地址和鉴权信息，再到 [语音库](./voice-bank.md) 为角色选模型与音色。
+先在「AI 服务」保存服务地址和鉴权信息，再到 [语音库](./voice-bank.md) 为角色选模型与音色。
+
+:::info v0.6.0 起的变化
+
+左侧导航中的「提供商」页面改名为「AI 服务」，并按能力管理服务商：语音、语言模型、转写、翻译、实时、变声和音乐。页面列出服务商、各能力的默认模型和模型顺序；服务商编辑器每种能力一个标签页，可从公开目录或账号添加模型，并运行能力检查。本页截图来自旧版界面。按钮名称的对应关系：
+
+| 旧版 | v0.6.0 起 |
+|---|---|
+| 提供商列表上的 **+** | 「AI 服务 → 服务商」中的 **添加服务商** |
+| **拉取全部（Fetch All）** | 编辑器「语音合成」标签页的 **从当前连接刷新** |
+| 提供商的 **健康检查（Health Check）** | 编辑器「概览」标签页的 **检测各能力** |
+| 分角色配置 | 「AI 服务 → 分角色 AI」 |
+
+各适配器指南中仍出现的旧名称，请按此表对应。语音库的「健康检查」仍保留原名。
+
+:::
 
 <img className="screenshot" src="/img/screenshot_providers.png" alt="提供商配置页" />
 
@@ -11,41 +26,41 @@ sidebar_label: 提供商
 
 | 层级 | 在 Neiroha 里的位置 | 作用 |
 |---|---|---|
-| 提供商 | **提供商（Providers）** 页面 | 保存基础地址（Base URL）、接口密钥（API Key）、适配器类型、并发和限流 |
+| 提供商 | **AI 服务（AI Services）** 页面 | 保存基础地址（Base URL）、接口密钥（API Key）、适配器类型、并发和限流 |
 | 模型 / 音色缓存 | 提供商详情面板 | 从后端拉取可用模型和音色，供角色创建时选择 |
 | 语音角色 | **语音库（Voice Bank）** 页面 | 把一个提供商、模型、音色、语速、参考音频或声音描述绑定成“角色” |
 | 语音库 | **语音库（Voice Bank）** 页面 | 把多个角色组成一套音色库，供对话、段落、小说、视频和 API 使用 |
 
 ## 适配器类型
 
-先按服务的实际接口选适配器。各页的「原生端」指 Windows、macOS、Linux 和 Android 客户端，Windows 系统语音单独标注。Web 使用远程服务时要有 HTTPS 和跨域支持。模型是否对账号开放，以提供商返回为准。
+先按服务的实际接口选适配器。各页的「原生端」指 Windows、macOS、Linux 和 Android 客户端，Windows 系统语音单独标注。v0.6.2 起，Web 可使用除 Windows 系统语音外的所有适配器，远程服务要有 HTTPS 和跨域支持。模型是否对账号开放，以提供商返回为准。
 
 | 适配器 | 用来连接 | Web 合成 |
 |---|---|---|
-| [OpenAI TTS (Official)](./providers/openai.md) | OpenAI Speech、Realtime | Speech，支持流式 |
+| [OpenAI TTS (Official)](./providers/openai.md) | OpenAI Speech、Realtime | Speech 与 Realtime（v0.6.2 起），支持流式 |
 | [OpenAI TTS API Compatible](./providers/local-engines.md) | 自建或第三方兼容 `/v1/audio/speech` 的服务 | 整段 |
-| [OpenAI Chat Completions TTS](./providers/mimo.md) | MiMo 等用 Chat Completions 返回音频的模型 | 整段，角色无需本地参考文件 |
-| [ElevenLabs](./providers/elevenlabs.md) | ElevenLabs 模型与账号音色 | 按音色 ID 整段 |
-| [MiniMax Speech](./providers/minimax.md) | MiniMax Speech 模型与账号音色 | 按音色 ID 整段 |
-| [Google Gemini TTS](./providers/gemini.md) | Gemini TTS | 整段 |
-| [Azure Speech Service](./providers/azure.md) | Azure 预设音色 | 整段 |
-| [IndexTTS 2.5 (WebUI)](./providers/indextts.md) | 社区部署的 Gradio WebUI，角色需参考音频 | 不可用 |
-| [GPT-SoVITS](./providers/gpt-sovits.md) | GPT-SoVITS 服务器 | 原生适配器不可用 |
-| [CosyVoice Native](./providers/cosyvoice.md) | CosyVoice 推理服务 | 原生适配器不可用 |
-| [VoxCPM2 Native](./providers/voxcpm.md) | VoxCPM2 推理服务 | 原生适配器不可用 |
+| [OpenAI Chat Completions TTS](./providers/mimo.md) | MiMo 等用 Chat Completions 返回音频的模型 | 支持，`mimo-v2.5-tts` 可流式 |
+| [ElevenLabs](./providers/elevenlabs.md) | ElevenLabs 模型与账号音色 | 支持，可流式 |
+| [MiniMax Speech](./providers/minimax.md) | MiniMax Speech 模型与账号音色 | 支持，可流式 |
+| [Google Gemini TTS](./providers/gemini.md) | Gemini TTS | TTS 模型，3.8 系列可流式 |
+| [Azure Speech Service](./providers/azure.md) | Azure 预设音色 | 支持，可流式 |
+| [IndexTTS 2.5 (WebUI)](./providers/indextts.md) | 社区部署的 Gradio WebUI，角色需参考音频 | v0.6.2 起，整段 |
+| [GPT-SoVITS](./providers/gpt-sovits.md) | GPT-SoVITS 服务器 | v0.6.2 起，已训练音色整段；克隆模式不可用 |
+| [CosyVoice Native](./providers/cosyvoice.md) | CosyVoice 推理服务 | v0.6.2 起，整段 |
+| [VoxCPM2 Native](./providers/voxcpm.md) | VoxCPM2 推理服务 | v0.6.2 起，整段 |
 | Windows System TTS | Windows 本机 SAPI | 不可用 |
 
 适配器能收到完整音频，才会进入试听历史。边生成边播放的条件和取消行为见 [流式输出](./streaming.md)。
 
 ## 创建提供商
 
-1. 打开左侧导航的 **提供商（Providers）**。
-2. 点击左侧提供商列表右上角的 **+**。
+1. 打开左侧导航的 **AI 服务（AI Services）**，进入 **服务商**。
+2. 点击 **添加服务商**。
 3. 选择适配器类型。本地模型接入见 [连接本地推理引擎](/workflow/providers/local-engines)；云端免费额度或试用额度接入见 [连接云端推理引擎](/workflow/providers/cloud-engines)。
 4. 填名称。建议用 `平台 + 用途`，例如 `MiMo Free Trial`、`CosyVoice Local 9880`、`Azure East US`。
 5. 填基础地址（`Base URL`）和接口密钥（`API Key`）。
-6. 保存后回到提供商详情面板，先点 **拉取全部（Fetch All）**，再打开启用开关。
-7. 点 **健康检查（Health Check）**。通过后再去创建语音角色。
+6. 保存后在「语音合成」标签页点 **从当前连接刷新**，拉取模型和音色，再打开启用开关。
+7. 在「概览」标签页点 **检测各能力**。通过后再去创建语音角色。
 
 ## 基础地址填写规则
 
@@ -76,7 +91,7 @@ sidebar_label: 提供商
 
 ## 拉取全部后检查项
 
-点 **拉取全部（Fetch All）** 后，右侧会缓存后端返回的模型和音色。这里决定了后面创建角色时下拉框有没有内容。
+点 **从当前连接刷新**（旧版为「拉取全部」）后，会缓存后端返回的模型和音色。这里决定了后面创建角色时下拉框有没有内容。
 
 | 看到的情况 | 含义 | 处理 |
 |---|---|---|

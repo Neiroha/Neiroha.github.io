@@ -7,12 +7,12 @@ Gemini TTS 在 Neiroha 中使用 **Google Gemini TTS** 适配器。它调用 Gem
 
 ## 模型兼容性
 
-表中是 v0.5.0 的内置候选，账号可用情况和额度请查 AI Studio。生成需要文本和音色，Web 端还要求服务端允许跨域。
+表中是 v0.6.2 的内置候选，账号可用情况和额度请查 AI Studio。生成需要文本和音色，Web 端还要求服务端允许跨域。
 
 | 模型 ID | 接口 | 原生端 | Web | 流式播放 |
 |---|---|---|---|---|
-| `gemini-3.8-flash-tts`（默认） | Interactions | 支持 | 允许跨域时可用 | 整段 |
-| `gemini-3.8-flash-lite-tts` | Interactions | 支持 | 允许跨域时可用 | 整段 |
+| `gemini-3.8-flash-tts`（默认） | Interactions | 支持 | 允许跨域时可用 | PCM 流式（v0.5.1 起） |
+| `gemini-3.8-flash-lite-tts` | Interactions | 支持 | 允许跨域时可用 | PCM 流式（v0.5.1 起） |
 | `gemini-3.1-flash-tts-preview` | generateContent | 支持 | 允许跨域时可用 | 整段 |
 | `gemini-2.5-flash-preview-tts` | generateContent | 支持 | 允许跨域时可用 | 整段 |
 | `gemini-2.5-pro-preview-tts` | generateContent | 支持 | 允许跨域时可用 | 整段 |
@@ -50,6 +50,13 @@ Vindemiatrix, Sadachbia, Sadaltager, Sulafat
 ```
 
 首次测试可选 `Kore` 或 `Puck`，文本不宜过长。
+
+## Gemini Live 与其他能力
+
+v0.6.0 起，同一个 Google AI Studio 服务商还可在「AI 服务」中提供语言模型、转写和 Live 能力，默认模型包括语言模型 `gemini-3.8-flash`、实时对话 `gemini-3.8-live`（用于角色聊天的实时会话）和 Live 翻译 `gemini-3.5-live-translate-preview`。
+
+- v0.6.2 起，`gemini-4-live` 和 `gemini-4-live-translate` 列为预览模型。v0.6.2 发布时开发者访问仍受限：能连接 Gemini 3.8 Live 的 AI Studio 密钥连接这两个模型时会被服务端关闭，所以默认仍是 Gemini 3.8 Live 和 3.5 Live Translate 预览版。
+- v0.6.2 起，[Web 版](../../guide/web-demo.mdx) 通过浏览器 WebSocket 连接 Gemini Live，密钥放在 `?key=` 查询参数中。在 Web 上，Gemini TTS 角色需选择 TTS 模型，不能选 Live 模型。
 
 ## 角色设置
 

@@ -10,7 +10,7 @@ Neiroha 暴露一个本地 HTTP 服务器，供外部工具通过 OpenAI 兼容�
 打开：
 
 ```text
-设置 → API 服务器（API Server）
+设置 → API 服务（API Server）
 ```
 
 默认配置：
@@ -52,12 +52,17 @@ X-API-Key: <key>
 | `GET` | `/speakers` | SillyTavern 兼容说话人列表 |
 | `GET` | `/health` | 健康检查 |
 | `POST` | `/mcp` | v0.4.0 起支持 Agent 通过 Streamable HTTP 管理声音、合成与配音项目 |
+| `POST` / `GET` / `DELETE` | `/v1/jobs…` | v0.6.0 起支持异步合成任务：创建、列出、取消、重试，SSE 跟踪进度并下载音频 |
 
 完整字段和错误码见 [中文 API 参考](/api-zh)。
 
+v0.6.0 起，`/v1/audio/speech` 默认执行角色的处理链（翻译、改写、变声等），传 `"apply_chain": false` 可跳过；`seed` 可为 CosyVoice、GPT-SoVITS 和 Irodori 指定采样种子，未传时使用角色设置的种子。异步任务保存在数据目录的 `api_jobs/` 下，重启后仍可查询。
+
+本机 API 与 MCP 服务在桌面端和 Android 等原生客户端上提供，[Web 版](../guide/web-demo.mdx) 无法运行本机服务。
+
 ## MCP 与流式 PCM
 
-Agent 可连接 `http://127.0.0.1:8976/mcp`。MCP 开关位于「设置 → API 服务器」，配套用法见 [Neiroha 配音 Skill](https://github.com/Neiroha/Neiroha/blob/dev/assets/skills/neiroha-dubbing/SKILL.md)。绑定非回环地址时，MCP 需要配置接口密钥。
+Agent 可连接 `http://127.0.0.1:8976/mcp`。MCP 开关位于「设置 → API 服务」，配套用法见 [Neiroha 配音 Skill](https://github.com/Neiroha/Neiroha/blob/dev/assets/skills/neiroha-dubbing/SKILL.md)。绑定非回环地址时，MCP 需要配置接口密钥。
 
 v0.5.0 起，向 `/v1/audio/speech` 传入 `"stream": true` 和 `"response_format": "pcm"` 可请求流式 PCM。响应为 `audio/pcm`，用 `X-Audio-Encoding`、`X-Audio-Sample-Rate` 和 `X-Audio-Channels` 指定解码参数。提供商不支持时返回 `400`，客户端断开会取消对应任务。见 [流式输出](../workflow/streaming.md)。
 

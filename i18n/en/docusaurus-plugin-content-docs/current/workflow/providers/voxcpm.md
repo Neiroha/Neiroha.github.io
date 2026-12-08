@@ -32,10 +32,10 @@ It provides OpenAI-compatible routes, native `/api/voxcpm` routes, a voice regis
 
 | Model preset | Native | Web | Streaming playback |
 |---|---|---|---|
-| `voxcpm2-default` (default) | Connects to a running server | Dedicated adapter unavailable | Plays after generation |
-| Other presets registered on the server | Depends on server configuration and voices | Dedicated adapter unavailable | Plays after generation |
+| `voxcpm2-default` (default) | Connects to a running server | Available since v0.6.2, requires CORS | Plays after generation |
+| Other presets registered on the server | Depends on server configuration and voices | Available since v0.6.2, requires CORS | Plays after generation |
 
-If the server exposes a browser-accessible OpenAI-compatible HTTPS endpoint, try its preset voices with the [compatible adapter](./local-engines.md). Web characters cannot supply local reference files.
+Since v0.6.2, the Web build reads the character's reference audio from the browser file system and uploads it to the server, which must allow cross-origin requests from Neiroha's site.
 
 ## Default Addresses
 
@@ -96,7 +96,7 @@ Common tasks:
 
 ## Connect Neiroha
 
-1. Open **Providers**.
+1. Open **AI Services**.
 2. Create a provider, adapter type **VoxCPM2 Native**.
 3. Set `Base URL` to `http://127.0.0.1:8000`.
 4. Leave `API Key` empty if local auth is disabled.
